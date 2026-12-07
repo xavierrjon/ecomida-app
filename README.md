@@ -96,7 +96,7 @@ Status disponíveis:
 ### Frontend
 
 * React Native
-* Expo
+* Expo (SDK ~54)
 * TypeScript
 * Expo Router
 * NativeWind
@@ -138,6 +138,75 @@ Tela → Hook → Serviço → Firebase
 
 ---
 
+## Como executar o projeto 🚀
+
+### Pré-requisitos
+
+- **Node.js** (versão LTS recomendada)
+- **npm** (ou **yarn**)
+- **Expo Go** no celular (para testar em dispositivo físico) ou emulador Android/iOS configurado
+- Contas/configurações de **Firebase** (Authentication e Firestore) e **Cloudinary** (para upload de imagens), conforme variáveis abaixo
+
+### 1) Clonar o repositório
+
+```bash
+git clone <url-do-repositorio>
+cd ecomida-app
+```
+
+### 2) Instalar dependências
+
+```bash
+npm install
+```
+
+### 3) Configurar variáveis de ambiente
+
+Crie um arquivo **`.env`** na raiz do projeto (mesmo nível do `package.json`). O app usa essas variáveis via `app.config.js` (Expo). Exemplo:
+
+```bash
+# Firebase
+FIREBASE_API_KEY=...
+FIREBASE_AUTH_DOMAIN=...
+FIREBASE_PROJECT_ID=...
+FIREBASE_STORAGE_BUCKET=...
+FIREBASE_MESSAGING_SENDER_ID=...
+FIREBASE_APP_ID=...
+
+# Cloudinary
+CLOUDINARY_CLOUD_NAME=...
+CLOUDINARY_UPLOAD_PRESET=...
+```
+
+> Observação: sem essas variáveis configuradas, recursos como login/cadastro, dados no Firestore e upload de imagem podem não funcionar corretamente.
+
+### 4) Rodar o app (Expo)
+
+Inicie o servidor de desenvolvimento:
+
+```bash
+npm start
+```
+
+Opções úteis (também disponíveis via scripts):
+
+```bash
+npm run android   # abre no Android (emulador/dispositivo configurado)
+npm run ios       # abre no iOS (macOS, simulador)
+npm run web       # abre no navegador
+```
+
+Depois, escaneie o QR Code com o **Expo Go** (Android/iOS) ou use as opções exibidas no terminal.
+
+### Outros scripts
+
+```bash
+npm run lint          # roda o lint (Expo/ESLint)
+npm run reset-project # script utilitário do template (se necessário)
+```
+
+---
+
 ## Segurança 🔒
 
 O EcoMida utiliza práticas de segurança para proteger os dados dos usuários:
@@ -147,7 +216,7 @@ O EcoMida utiliza práticas de segurança para proteger os dados dos usuários:
 * Proteção de rotas internas
 * Validação de formulários com React Hook Form e Zod
 * Tokens de autenticação gerenciados pelo Firebase
-* Variáveis sensíveis armazenadas no arquivo `.env`
+* Variáveis sensíveis configuradas via variáveis de ambiente (`.env`)
 
 ---
 
