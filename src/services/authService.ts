@@ -100,7 +100,7 @@ class AuthService {
   async logout(): Promise<void> {
     try {
       await signOut(auth);
-    } catch (error) {
+    } catch {
       throw new Error("Erro ao sair. Tente novamente.");
     }
   }
