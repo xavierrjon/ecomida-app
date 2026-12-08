@@ -96,7 +96,7 @@ Status disponíveis:
 ### Frontend
 
 * React Native
-* Expo (SDK ~54)
+* Expo (SDK 58)
 * TypeScript
 * Expo Router
 * NativeWind
@@ -144,7 +144,7 @@ Tela → Hook → Serviço → Firebase
 
 - **Node.js** (versão LTS recomendada)
 - **npm** (ou **yarn**)
-- **Expo Go** no celular (para testar em dispositivo físico) ou emulador Android/iOS configurado
+- **Expo Go** atualizado no celular (a versão da loja acompanha o SDK 58; versões antigas do app não abrem projetos com SDK diferente) ou emulador Android/iOS configurado
 - Contas/configurações de **Firebase** (Authentication e Firestore) e **Cloudinary** (para upload de imagens), conforme variáveis abaixo
 
 ### 1) Clonar o repositório

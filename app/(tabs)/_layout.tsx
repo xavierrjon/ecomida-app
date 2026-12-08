@@ -59,7 +59,7 @@ export default function TabsLayout() {
                     : "home-outline"
                 }
                 size={size}
-                color={color}
+                color={color as string}
               />
             ),
           }}
@@ -82,7 +82,7 @@ export default function TabsLayout() {
                     : "lightbulb-outline"
                 }
                 size={size}
-                color={color}
+                color={color as string}
               />
             ),
           }}

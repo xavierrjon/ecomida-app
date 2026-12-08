@@ -1,11 +1,11 @@
 import { useAuth } from "@/contexts/AuthContext";
 import { router } from "expo-router";
-import { useEffect, useRef } from "react";
+import { useEffect, useState } from "react";
 import { Animated, StyleSheet, View } from "react-native";
 
 export default function SplashScreen() {
-  const opacity = useRef(new Animated.Value(0)).current;
-  const scale = useRef(new Animated.Value(0.8)).current;
+  const [opacity] = useState(() => new Animated.Value(0));
+  const [scale] = useState(() => new Animated.Value(0.8));
   const { user, isLoading } = useAuth();
 
   useEffect(() => {
@@ -39,7 +39,7 @@ export default function SplashScreen() {
     }, 2200);
 
     return () => clearTimeout(timer);
-  }, [isLoading, user]);
+  }, [isLoading, user, opacity, scale]);
 
   return (
     <View style={styles.container}>

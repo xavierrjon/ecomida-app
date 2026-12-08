@@ -10,7 +10,7 @@ import { SafeAreaView } from "react-native-safe-area-context";
 
 import { MaterialCommunityIcons } from "@expo/vector-icons";
 
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 
 import { productsService } from "@/services/productsService";
 
@@ -23,17 +23,17 @@ import { router } from "expo-router";
 export default function NotificationsScreen() {
   const [notifications, setNotifications] = useState<Notification[]>([]);
 
-  useEffect(() => {
-    loadNotifications();
-  }, []);
-
-  const loadNotifications = async () => {
+  const loadNotifications = useCallback(async () => {
     const products = await productsService.getAll();
 
     const generated = notificationsService.generate(products);
 
     setNotifications(generated);
-  };
+  }, []);
+
+  useEffect(() => {
+    loadNotifications();
+  }, [loadNotifications]);
 
   return (
     <SafeAreaView style={styles.container}>
