@@ -1,0 +1,145 @@
+[0m[7m[1m[31m FAIL [39m[22m[27m[0m [2mtests/p3-status-alertas-sincronizacao/sync-falhas/[22m[1mCT-058-falha-conexao-cadastro.test.tsx[22m
+[1m[31m  [1m● [22m[1mCT-058 – Perder conexão durante cadastro › informa o usuário e não cria dado quando o cadastro falha por rede[39m[22m
+
+    Unable to find an element with text: /sem conex[ãa]o|sem internet|indispon[íi]vel|n[ãa]o foi poss[íi]vel|falha (de )?conex[ãa]o|erro de conex[ãa]o/i
+
+    [36m<View>[39m
+      [36m<View>[39m
+        [36m<Image />[39m
+        [36m<View>[39m
+          [36m<View[39m
+            [33maccessible[39m=[32m{true}[39m
+          [36m>[39m
+            [36m<Text>[39m
+              [0mbell-outline[0m
+            [36m</Text>[39m
+          [36m</View>[39m
+          [36m<View[39m
+            [33maccessible[39m=[32m{true}[39m
+          [36m>[39m
+            [36m<View>[39m
+              [36m<Text>[39m
+                [0maccount[0m
+              [36m</Text>[39m
+            [36m</View>[39m
+          [36m</View>[39m
+        [36m</View>[39m
+      [36m</View>[39m
+      [36m<Text>[39m
+        [0mMeus Produtos[0m
+      [36m</Text>[39m
+      [36m<View>[39m
+        [36m<Text>[39m
+          [0msearch[0m
+        [36m</Text>[39m
+        [36m<TextInput[39m
+          [33mplaceholder[39m=[32m"Buscar alimento..."[39m
+          [33mvalue[39m=[32m""[39m
+        [36m/>[39m
+      [36m</View>[39m
+      [36m<View>[39m
+        [36m<View[39m
+          [33maccessible[39m=[32m{true}[39m
+        [36m>[39m
+          [36m<Text>[39m
+            [0mAtivos ([0m
+            [0m0[0m
+            [0m)[0m
+          [36m</Text>[39m
+        [36m</View>[39m
+        [36m<View[39m
+          [33maccessible[39m=[32m{true}[39m
+        [36m>[39m
+          [36m<Text>[39m
+            [0mConsumidos ([0m
+            [0m0[0m
+            [0m)[0m
+          [36m</Text>[39m
+        [36m</View>[39m
+        [36m<View[39m
+          [33maccessible[39m=[32m{true}[39m
+        [36m>[39m
+          [36m<Text>[39m
+            [0mDescartados ([0m
+            [0m0[0m
+            [0m)[0m
+          [36m</Text>[39m
+        [36m</View>[39m
+      [36m</View>[39m
+      [36m<RCTScrollView>[39m
+        [36m<View>[39m
+          [36m<View>[39m
+            [36m<View>[39m
+              [36m<Text>[39m
+                [0mfridge-outline[0m
+              [36m</Text>[39m
+            [36m</View>[39m
+            [36m<Text>[39m
+              [0mNenhum produto ativo[0m
+            [36m</Text>[39m
+            [36m<Text>[39m
+              [0mClique em + para adicionar seu primeiro alimento.[0m
+            [36m</Text>[39m
+          [36m</View>[39m
+        [36m</View>[39m
+      [36m</RCTScrollView>[39m
+      [36m<View[39m
+        [33maccessible[39m=[32m{true}[39m
+      [36m>[39m
+        [36m<Text>[39m
+          [0mplus[0m
+        [36m</Text>[39m
+      [36m</View>[39m
+    [36m</View>[39m
+
+[2m       98 |     // O esperado é uma mensagem de falha de conexão/indisponibilidade.[22m
+[2m       99 |     expect([22m
+[2m    > 100 |       await tela.findByText([22m
+[2m          |                  ^[22m
+[2m      101 |         /sem conex[ãa]o|sem internet|indispon[íi]vel|n[ãa]o foi poss[íi]vel|falha (de )?conex[ãa]o|erro de conex[ãa]o/i,[22m
+[2m      102 |       ),[22m
+[2m      103 |     ).toBeTruthy();[22m
+
+[2m      [2mat Object.findByText ([22m[2m[0m[36mtests/p3-status-alertas-sincronizacao/sync-falhas/CT-058-falha-conexao-cadastro.test.tsx[39m[0m[2m:100:18)[22m[2m[22m
+[2m      [2mat asyncGeneratorStep ([22m[2mnode_modules/@babel/runtime/helpers/asyncToGenerator.js[2m:3:17)[22m[2m[22m
+[2m      [2mat _next ([22m[2mnode_modules/@babel/runtime/helpers/asyncToGenerator.js[2m:17:9)[22m[2m[22m
+
+[1m[31m  [1m● [22m[1mCT-058 – Perder conexão durante cadastro › informa o usuário e não cria dado quando o cadastro falha por rede[39m[22m
+
+    network unavailable
+
+[2m      53 |[22m
+[2m      54 | const rejeicaoDeRede = () => {[22m
+[2m    > 55 |   const erro = Object.assign(new Error('network unavailable'), {[22m
+[2m         |                              ^[22m
+[2m      56 |     code: 'unavailable',[22m
+[2m      57 |   });[22m
+[2m      58 |   const promessa = Promise.reject(erro);[22m
+
+[2m      [2mat rejeicaoDeRede ([22m[2m[0m[36mtests/p3-status-alertas-sincronizacao/sync-falhas/CT-058-falha-conexao-cadastro.test.tsx[39m[0m[2m:55:30)[22m[2m[22m
+[2m      [2mat Object.rejeicaoDeRede ([22m[2m[0m[36mtests/p3-status-alertas-sincronizacao/sync-falhas/CT-058-falha-conexao-cadastro.test.tsx[39m[0m[2m:68:41)[22m[2m[22m
+[2m      [2mat create (/home/johnny/Estudos/faculdade/ecomida-app/app/(tabs)[22m[2m../../../../../home.tsx[2m:45:27)[22m[2m[22m
+[2m      [2mat asyncGeneratorStep ([22m[2mnode_modules/@babel/runtime/helpers/asyncToGenerator.js[2m:3:17)[22m[2m[22m
+[2m      [2mat _next ([22m[2mnode_modules/@babel/runtime/helpers/asyncToGenerator.js[2m:17:9)[22m[2m[22m
+[2m      [2mat [22m[2mnode_modules/@babel/runtime/helpers/asyncToGenerator.js[2m:22:7[22m[2m[22m
+[2m      [2mat [22m[2mnode_modules/@babel/runtime/helpers/asyncToGenerator.js[2m:14:12[22m[2m[22m
+[2m      [2mat apply (/home/johnny/Estudos/faculdade/ecomida-app/app/(tabs)[22m[2m../../../../../home.tsx[2m:44:25)[22m[2m[22m
+[2m      [2mat onSave ([22m[2msrc/components/home/AddProductModal.tsx[2m:101:5)[22m[2m[22m
+[2m      [2mat handler ([22m[2mnode_modules/@testing-library/react-native/src/events/fire-event.ts[2m:74:19)[22m[2m[22m
+[2m      [2mat callback ([22m[2mnode_modules/@testing-library/react-native/src/act.ts[2m:72:33)[22m[2m[22m
+[2m      [2mat callback ([22m[2mnode_modules/@testing-library/react-native/src/act.ts[2m:30:24)[22m[2m[22m
+[2m      [2mat process.env.NODE_ENV.exports.act ([22m[2mnode_modules/react/cjs/react.development.js[2m:890:22)[22m[2m[22m
+[2m      [2mat actImplementation ([22m[2mnode_modules/@testing-library/react-native/src/act.ts[2m:29:25)[22m[2m[22m
+[2m      [2mat _act ([22m[2mnode_modules/@testing-library/react-native/src/act.ts[2m:72:10)[22m[2m[22m
+[2m      [2mat fireEventInternal ([22m[2mnode_modules/@testing-library/react-native/src/events/fire-event.ts[2m:73:12)[22m[2m[22m
+[2m      [2mat fireEventInternal ([22m[2mnode_modules/@testing-library/react-native/src/events/fire-event.ts[2m:17:16)[22m[2m[22m
+[2m      [2mat fireEvent [as press] ([22m[2mnode_modules/@testing-library/react-native/src/events/fire-event.ts[2m:24:9)[22m[2m[22m
+[2m      [2mat Object.press ([22m[2m[0m[36mtests/p3-status-alertas-sincronizacao/sync-falhas/CT-058-falha-conexao-cadastro.test.tsx[39m[0m[2m:90:21)[22m[2m[22m
+[2m      [2mat asyncGeneratorStep ([22m[2mnode_modules/@babel/runtime/helpers/asyncToGenerator.js[2m:3:17)[22m[2m[22m
+[2m      [2mat _next ([22m[2mnode_modules/@babel/runtime/helpers/asyncToGenerator.js[2m:17:9)[22m[2m[22m
+
+[1mTest Suites: [22m[1m[31m1 failed[39m[22m, 1 total
+[1mTests:       [22m[1m[31m1 failed[39m[22m, 1 total
+[1mSnapshots:   [22m0 total
+[1mTime:[22m        1.68 s, estimated 2 s
+[2mRan all test suites[22m[2m matching [22mtests/p3-status-alertas-sincronizacao/sync-falhas/CT-058-falha-conexao-cadastro.test.tsx[2m.[22m
