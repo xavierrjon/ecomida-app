@@ -3,7 +3,7 @@ import { tipsService } from "@/services/tipsService";
 import { Tip } from "@/types/tips";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
 import { router, useLocalSearchParams } from "expo-router";
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import {
   ScrollView,
   StyleSheet,
@@ -18,22 +18,22 @@ export default function TipDetailsScreen() {
   const [isFavorite, setIsFavorite] = useState(false);
   const [tip, setTip] = useState<Tip | null>(null);
 
-  useEffect(() => {
-    loadTip();
-    loadFavorite();
-  }, []);
-
-  const loadFavorite = async () => {
+  const loadFavorite = useCallback(async () => {
     const favorite = await favoritesService.isFavorite(String(id));
     setIsFavorite(favorite);
-  };
+  }, [id]);
 
-  const loadTip = async () => {
+  const loadTip = useCallback(async () => {
     const data = await tipsService.getById(String(id));
     if (data) {
       setTip(data);
     }
-  };
+  }, [id]);
+
+  useEffect(() => {
+    loadTip();
+    loadFavorite();
+  }, [loadTip, loadFavorite]);
 
   const handleFavorite = async () => {
     await favoritesService.toggleFavorite(String(id));

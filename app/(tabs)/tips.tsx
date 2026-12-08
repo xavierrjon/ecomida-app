@@ -1,6 +1,5 @@
 import { Feather, MaterialCommunityIcons } from "@expo/vector-icons";
-import { useFocusEffect } from "@react-navigation/native";
-import { router } from "expo-router";
+import { router, useFocusEffect } from "expo-router";
 import { useCallback, useEffect, useState } from "react";
 import {
   Image,
@@ -30,32 +29,32 @@ export default function TipsScreen() {
   const [showFavorites, setShowFavorites] = useState(false);
   const [notificationCount, setNotificationCount] = useState(0);
 
+  const loadTips = useCallback(async () => {
+    const data = await tipsService.getAll();
+    setTips(data);
+  }, []);
+
+  const loadFavorites = useCallback(async () => {
+    const data = await favoritesService.getFavorites();
+    setFavorites(data);
+  }, []);
+
+  const loadNotifications = useCallback(async () => {
+    const products = await productsService.getAll();
+    const notifications = notificationsService.generate(products);
+    setNotificationCount(notifications.length);
+  }, []);
+
   useEffect(() => {
     loadTips();
-  }, []);
+  }, [loadTips]);
 
   useFocusEffect(
     useCallback(() => {
       loadFavorites();
       loadNotifications();
-    }, []),
+    }, [loadFavorites, loadNotifications]),
   );
-
-  const loadTips = async () => {
-    const data = await tipsService.getAll();
-    setTips(data);
-  };
-
-  const loadFavorites = async () => {
-    const data = await favoritesService.getFavorites();
-    setFavorites(data);
-  };
-
-  const loadNotifications = async () => {
-    const products = await productsService.getAll();
-    const notifications = notificationsService.generate(products);
-    setNotificationCount(notifications.length);
-  };
 
   const filteredTips = tips.filter((tip) => {
     const matchesSearch =
