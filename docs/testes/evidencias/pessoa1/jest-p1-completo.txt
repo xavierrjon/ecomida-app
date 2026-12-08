@@ -1,0 +1,203 @@
+﻿node.exe : PASS tests/p1-autenticacao-dicas-seguranca/seguranca/CT-051-acesso-outro-usuario.integration.test.ts
+No linha:1 caractere:1
++ & "C:\Program Files\nodejs/node.exe" "C:\Program Files\nodejs/node_mo ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (PASS tests/p1-a...gration.test.ts:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  CT-051 - Usu├írio A n├úo acessa dados do usu├írio B
+    ÔêÜ n├úo l├¬ o alimento de B (25 ms)
+    ÔêÜ n├úo lista os alimentos de B (15 ms)
+    ÔêÜ n├úo altera o alimento de B (24 ms)
+    ÔêÜ n├úo exclui o alimento de B (16 ms)
+    ÔêÜ n├úo l├¬ o perfil de B (14 ms)
+
+PASS tests/p1-autenticacao-dicas-seguranca/autenticacao/CT-005-007-login.component.test.tsx
+  CT-005 - Login com credenciais v├ílidas
+    ÔêÜ autentica e abre a tela principal (1193 ms)
+  CT-006 - Senha incorreta
+    ÔêÜ nega o acesso e informa a falha (35 ms)
+  CT-007 - Usu├írio n├úo cadastrado
+    ÔêÜ nega o acesso e informa a falha (32 ms)
+
+FAIL tests/p1-autenticacao-dicas-seguranca/dicas/CT-009-012-dicas-favoritos.component.test.tsx
+  CT-009 - Visualiza├º├úo das dicas
+    ÔêÜ apresenta as dicas dispon├¡veis (1266 ms)
+  CT-010 - Favoritar uma dica
+    ÔêÜ marca a dica como favorita (18 ms)
+    ├ù associa o favorito somente ├á conta que favoritou (RN07) (78 ms)
+  CT-011 - Remover dos favoritos
+    ÔêÜ remove a marca├º├úo (19 ms)
+  CT-012 - Favorito entre sess├Áes
+    ÔêÜ continua marcado ao abrir a tela novamente (22 ms)
+
+  ÔùÅ CT-010 - Favoritar uma dica ÔÇ║ associa o favorito somente ├á conta que favoritou (RN07)
+
+    Unable to find an element with text: Favoritar
+
+    [36m<>[39m
+      [36m<View>[39m
+        [36m<View[39m
+          [33maccessible[39m=[32m{true}[39m
+        [36m/>[39m
+        [36m<View>[39m
+          [36m<View>[39m
+            [36m<Text>[39m
+              [0mConserva├º├úo[0m
+            [36m</Text>[39m
+          [36m</View>[39m
+          [36m<Text>[39m
+            [0mComo armazenar frutas corretamente[0m
+          [36m</Text>[39m
+          [36m<Text>[39m
+            [0m20/04/2026[0m
+            [0m ÔÇó [0m
+            [0m2 min[0m
+          [36m</Text>[39m
+          [36m<Text>[39m
+            [0mAprenda t├®cnicas para manter frutas frescas por mais tempo.[0m
+          [36m</Text>[39m
+        [36m</View>[39m
+      [36m</View>[39m
+      [36m<View[39m
+        [33maccessible[39m=[32m{true}[39m
+      [36m>[39m
+        [36m<Text>[39m
+          [0mFavorito[0m
+        [36m</Text>[39m
+      [36m</View>[39m
+      [36m<RCTScrollView>[39m
+        [36m<View>[39m
+          [36m<View>[39m
+            [36m<Text>[39m
+              [0m­ƒôû Conte├║do[0m
+            [36m</Text>[39m
+            [36m<Text>[39m
+              [0mAs frutas devem ser armazenadas de acordo com suas caracter├¡sticas. Algumas podem ficar em temperatura ambiente, 
+enquanto outras devem ser refrigeradas para aumentar sua durabilidade. Evite armazenar frutas maduras pr├│ximas das ainda verdes para 
+n├úo acelerar o processo de amadurecimento.[0m
+            [36m</Text>[39m
+          [36m</View>[39m
+        [36m</View>[39m
+      [36m</RCTScrollView>[39m
+    [36m</>[39m
+
+    [0m [90m 76 |[39m     [36mawait[39m act(() [33m=>[39m [36mnew[39m 
+[33mPromise[39m[33m<[39m[36mvoid[39m[33m>[39m((resolve) [33m=>[39m setTimeout(resolve[33m,[39m [35m50[39m)))[33m;[39m
+     [90m 77 |[39m
+    [31m[1m>[22m[39m[90m 78 |[39m     expect(screen[33m.[39mgetByText([32m"Favoritar"[39m))[33m.[39mtoBeTruthy()[33m;[39m
+     [90m    |[39m                   [31m[1m^[22m[39m
+     [90m 79 |[39m   })[33m;[39m
+     [90m 80 |[39m })[33m;[39m
+     [90m 81 |[39m[0m
+
+      at Object.getByText (tests/p1-autenticacao-dicas-seguranca/dicas/CT-009-012-dicas-favoritos.component.test.tsx:78:19)
+      at asyncGeneratorStep (node_modules/@babel/runtime/helpers/asyncToGenerator.js:3:17)
+      at _next (node_modules/@babel/runtime/helpers/asyncToGenerator.js:17:9)
+
+FAIL tests/p1-autenticacao-dicas-seguranca/autenticacao/CT-001-004-cadastro.component.test.tsx (6.627 s)
+  CT-001 - Cadastro com dados v├ílidos
+    ÔêÜ cria a conta e abre a tela principal (2232 ms)
+    ├ù informa que o cadastro foi realizado (1044 ms)
+  CT-002 - Campo obrigat├│rio vazio
+    ÔêÜ n├úo cria a conta sem o nome (22 ms)
+  CT-003 - E-mail em formato inv├ílido
+    ÔêÜ mostra o erro e n├úo avan├ºa (27 ms)
+  CT-004 - E-mail j├í existente
+    ÔêÜ informa que o e-mail j├í est├í cadastrado (79 ms)
+
+  ÔùÅ CT-001 - Cadastro com dados v├ílidos ÔÇ║ informa que o cadastro foi realizado
+
+    Unable to find an element with text: /sucesso|cadastro (foi )?realizado/i
+
+    [36m<View>[39m
+      [36m<RCTScrollView>[39m
+        [36m<View>[39m
+          [36m<View>[39m
+            [36m<View[39m
+              [33maccessible[39m=[32m{true}[39m
+            [36m/>[39m
+          [36m</View>[39m
+          [36m<View>[39m
+            [36m<View>[39m
+              [36m<Text>[39m
+                [0mCadastre-se[0m
+              [36m</Text>[39m
+              [36m<View>[39m
+                [36m<TextInput[39m
+                  [33mplaceholder[39m=[32m"Nome completo"[39m
+                  [33mvalue[39m=[32m"Maria da Silva"[39m
+                [36m/>[39m
+              [36m</View>[39m
+              [36m<View>[39m
+                [36m<TextInput[39m
+                  [33mplaceholder[39m=[32m"Email"[39m
+                  [33mvalue[39m=[32m"maria.teste2@exemplo.com"[39m
+                [36m/>[39m
+              [36m</View>[39m
+              [36m<View>[39m
+                [36m<TextInput[39m
+                  [33mplaceholder[39m=[32m"Senha"[39m
+                  [33mvalue[39m=[32m"Teste@12345"[39m
+                [36m/>[39m
+                [36m<View[39m
+                  [33maccessible[39m=[32m{true}[39m
+                [36m/>[39m
+              [36m</View>[39m
+              [36m<View>[39m
+                [36m<TextInput[39m
+                  [33mplaceholder[39m=[32m"Confirmar senha"[39m
+                  [33mvalue[39m=[32m"Teste@12345"[39m
+                [36m/>[39m
+                [36m<View[39m
+                  [33maccessible[39m=[32m{true}[39m
+                [36m/>[39m
+              [36m</View>[39m
+              [36m<View[39m
+                [33maccessibilityState[39m=[32m{
+                  {
+                    "disabled": false,
+                  }
+                }[39m
+                [33maccessible[39m=[32m{true}[39m
+              [36m>[39m
+                [36m<Text>[39m
+                  [0mCadastrar[0m
+                [36m</Text>[39m
+              [36m</View>[39m
+              [36m<View>[39m
+                [36m<View[39m
+                  [33maccessible[39m=[32m{true}[39m
+                [36m>[39m
+                  [36m<Text>[39m
+                    [0mJ├í possui conta?[0m
+                    [36m<Text>[39m
+                      [0m Entrar[0m
+                    [36m</Text>[39m
+                  [36m</Text>[39m
+                [36m</View>[39m
+              [36m</View>[39m
+            [36m</View>[39m
+          [36m</View>[39m
+        [36m</View>[39m
+      [36m</RCTScrollView>[39m
+    [36m</View>[39m
+
+    [0m [90m 75 |[39m
+     [90m 76 |[39m     expect(
+    [31m[1m>[22m[39m[90m 77 |[39m       [36mawait[39m screen[33m.[39mfindByText([35m/sucesso|cadastro (foi 
+)?realizado/i[39m)[33m,[39m
+     [90m    |[39m                    [31m[1m^[22m[39m
+     [90m 78 |[39m     )[33m.[39mtoBeTruthy()[33m;[39m
+     [90m 79 |[39m   })[33m;[39m
+     [90m 80 |[39m })[33m;[39m[0m
+
+      at Object.findByText (tests/p1-autenticacao-dicas-seguranca/autenticacao/CT-001-004-cadastro.component.test.tsx:77:20)
+      at asyncGeneratorStep (node_modules/@babel/runtime/helpers/asyncToGenerator.js:3:17)
+      at _next (node_modules/@babel/runtime/helpers/asyncToGenerator.js:17:9)
+
+Test Suites: 2 failed, 2 passed, 4 total
+Tests:       2 failed, 16 passed, 18 total
+Snapshots:   0 total
+Time:        7.62 s
+Ran all test suites matching p1-autenticacao.

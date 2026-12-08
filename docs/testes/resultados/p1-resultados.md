@@ -2,12 +2,12 @@
 
 - **Data:** 08/12/2026
 - **Branch:** test/p1-autenticacao-dicas-seguranca
-- **Ambiente manual:** iPhone (iOS: _preencher_), Expo Go, Firebase Emulator Suite
+- **Ambiente manual:** iPhone 16e (iOS 27.2.1) com Expo Go e Samsung A16 (Android 16); Firebase Emulator Suite
 - **Ambiente automatizado:** Jest + React Native Testing Library, Firebase simulado
 
-## Resumo (CT-001 a CT-012)
+## Resumo (20 casos)
 
-9 aprovados e 3 reprovados nos testes manuais.
+15 aprovados, 3 reprovados e 2 bloqueados.
 
 | CT | Manual | Automatizado | Resultado obtido |
 |----|--------|--------------|------------------|
@@ -15,14 +15,22 @@
 | CT-002 | Passou | Passou | Cadastro não é concluído; o app pede o nome |
 | CT-003 | Passou | Passou | Cadastro não é concluído; mensagem de e-mail inválido |
 | CT-004 | Passou | Passou | Cadastro não é concluído; informa que o e-mail já está cadastrado |
-| CT-005 | Passou | Pendente | Usuário autenticado com sucesso |
-| CT-006 | Passou | Pendente | Acesso negado; informa senha incorreta (OBS-01) |
-| CT-007 | Passou | Pendente | Acesso negado; informa usuário não encontrado (OBS-01) |
+| CT-005 | Passou | Passou | Usuário autenticado com sucesso |
+| CT-006 | Passou | Passou | Acesso negado; informa senha incorreta (OBS-01) |
+| CT-007 | Passou | Passou | Acesso negado; informa usuário não encontrado (OBS-01) |
 | CT-008 | Falhou | Não automatizado | Tela "Meus produtos" abre sem solicitar login (BUG-P1-02) |
 | CT-009 | Passou | Passou | Lista de dicas exibida corretamente |
 | CT-010 | Falhou | Falhou | Dica é favoritada, mas aparece como favorita para outro usuário (BUG-P1-03) |
 | CT-011 | Passou | Passou | Dica desfavoritada sai da lista de favoritos |
 | CT-012 | Passou | Passou | Favorito permanece após nova sessão (OBS-03) |
+| CT-042 | Passou | Não automatizado | Funcionalidades operando em Samsung A16, Android 16 (OBS-04) |
+| CT-043 | Passou | Não automatizado | Fluxos funcionais operando no iPhone (OBS-04, OBS-05) |
+| CT-044 | Passou | Não automatizado | Média de 0,89 s e máximo de 1,27 s (limite: 2 s) (OBS-06) |
+| CT-048 | Passou | Não automatizado | Usuário permanece autenticado ao reabrir o app |
+| CT-049 | Bloqueado | Não automatizado | Sem build de desenvolvimento para inspecionar o armazenamento (OBS-09) |
+| CT-050 | Bloqueado | Não automatizado | Sem ambiente real de teste e proxy para inspecionar HTTPS (OBS-07) |
+| CT-051 | Não executado | Passou | Usuário A não lê, lista, altera nem exclui dados de B (OBS-10) |
+| CT-054 | Passou | Não automatizado | Responsividade correta em iPhone SE, iPhone 16 e iPad mini (OBS-08) |
 
 ## Defeitos
 
@@ -56,6 +64,13 @@
 - **OBS-01:** as mensagens de CT-006 e CT-007 revelam se um e-mail está cadastrado. Isso foi observado no emulador; o Firebase de produção pode devolver um erro genérico. Avaliar uma mensagem única, como "E-mail ou senha inválidos".
 - **OBS-02:** a tela de cadastro exige "Confirmar senha", campo ausente nos casos CT-001 a CT-004.
 - **OBS-03:** o CT-012 foi verificado no mesmo aparelho. Pelo código, o favorito é salvo apenas localmente e não deve acompanhar a conta em outro aparelho.
+- **OBS-04:** CT-043 executado no Expo Go; confirmar se o CT-042 também foi.
+- **OBS-05:** o CT-043 cita iOS 15 ou superior, mas o Expo SDK 58 exige iOS 16.4 ou superior. Revisar o requisito.
+- **OBS-06:** tempos do CT-044: 1,27 s; 1,00 s; 1,00 s; 0,62 s; 0,55 s. Medidos com o emulador local, portanto não representam o ambiente real.
+- **OBS-07:** CT-050 bloqueado porque os testes usaram o Firebase Emulator Suite, que se comunica por HTTP local, e não havia Firebase real de teste nem proxy (Proxyman ou Charles) configurado. Não é um defeito.
+- **OBS-08:** CT-054 verificado com os perfis de tela iPhone SE, iPhone 16 e iPad mini (simulação, não aparelhos físicos).
+- **OBS-09:** CT-049 bloqueado; não é um defeito confirmado. A análise do código indica risco: no celular, a autenticação persiste em AsyncStorage, que não criptografa os dados.
+- **OBS-10:** CT-051 executado no emulador (5 verificações aprovadas) com o `firestore.rules` do repositório. As regras publicadas em produção não foram verificadas.
 
 ## Evidências
 
