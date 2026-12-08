@@ -1,0 +1,38 @@
+johnny@aspire5:~/Estudos/faculdade/ecomida-app <test/p3-status-alertas-sync*>
+> cd /home/johnny/Estudos/faculdade/ecomida-app && npx jest tests/p3-status-alertas-sincronizacao/sync-falhas/CT-058-falha-conexao-cadastro.test.tsx -
+-runInBand --colors 2>&1 | head -n 22
+ FAIL  tests/p3-status-alertas-sincronizacao/sync-falhas/CT-058-falha-conexao-cadastro.test.tsx
+  ● CT-058 – Perder conexão durante cadastro › informa o usuário e não cria dado quando o cadastro falha por rede
+
+    Unable to find an element with text: /sem conex[ãa]o|sem internet|indispon[íi]vel|n[ãa]o foi poss[íi]vel|falha (de )?conex[ãa]o|erro de conex[ãa]o
+/i
+
+    <View>
+      <View>
+        <Image />
+        <View>
+          <View
+            accessible={true}
+          >
+            <Text>
+              bell-outline
+            </Text>
+          </View>
+          <View
+            accessible={true}
+          >
+            <View>
+              <Text>
+                account
+johnny@aspire5:~/Estudos/faculdade/ecomida-app <test/p3-status-alertas-sync*>
+>
+
+
+
+
+
+
+
+
+
+
