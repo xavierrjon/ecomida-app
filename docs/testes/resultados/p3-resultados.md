@@ -11,7 +11,7 @@
 | Casos atribuídos | 20: CT-029 a CT-041, CT-052, CT-053 e CT-056 a CT-060 |
 | Branch | `test/p3-status-alertas-sync` |
 | Commit base | `9a953fa` — `docs(test): documentar base compartilhada de testes` |
-| Aplicativo | EcoMida — Expo 58 / React Native 0.88.1 |
+| Aplicativo | EcoMida — Expo SDK 58 / React Native 0.88.1 |
 | Pasta dos testes | `tests/p3-status-alertas-sincronizacao/` |
 | Relatório | `docs/testes/resultados/p3-resultados.md` |
 | Ficha de coleta | [`docs/testes/fichas/ficha-coleta-pessoa3.docx`](../fichas/ficha-coleta-pessoa3.docx) |
@@ -25,7 +25,7 @@
 | Preferências e configurações dos alertas | CT-038, CT-039, CT-040, CT-041 | Automatizada + manual |
 | Sincronização de dados | CT-056, CT-057 | Automatizada + manual |
 | Falhas de conexão / offline | CT-058, CT-059, CT-060 | Automatizada + manual |
-| Notificações push | CT-052, CT-053 | Manual — não implementadas (limitação de escopo, seção 8) |
+| Notificações push | CT-052, CT-053 | Não implementadas (limitação de escopo e orçamento, seção 8) |
 
 ## 3. Ambiente de execução
 
@@ -39,21 +39,23 @@
 | Node / npm | v24.20.0 / 11.19.0 |
 | Jest | 30.5.2 (preset `jest-expo`) |
 | Banco | Firebase Emulator Suite, projeto `demo-ecomida` (Auth 9099, Firestore 8080, UI 4000) |
-| Dispositivo físico | não utilizado na execução automatizada |
+| Host do emulador | `127.0.0.1` |
+| Dispositivo físico | Não utilizado na execução automatizada |
 
 ### 3.2 Testes manuais
 
 | Campo | Valor |
 |---|---|
 | Execução | Dispositivo físico, aplicativo via **Expo Go** |
-| Aparelho (modelo) | Não informado |
-| Sistema e versão | Não informado |
-| Versão do app / build | Não informado |
-| Data e hora | Não informado |
-| Conta utilizada | Não informado |
+| Aparelho (modelo) | iPhone 12 |
+| Sistema e versão | iOS 26 |
+| Versão do app / build | Não informado. O build específico instalado não foi identificado |
+| Data | 08/12/2026 |
+| Conta utilizada | Conta de testes criada especificamente para a execução |
+| Rede | Wi-Fi |
 | Evidências | 3 prints disponíveis (CT-035, CT-038 e CT-040) |
 
-Os campos acima não foram fornecidos.
+O build específico instalado no dispositivo não foi identificado. A versão do Expo SDK e do React Native apresentada na seção 3.1 corresponde ao ambiente técnico do projeto, não à identificação de um build específico instalado no iPhone.
 
 ## 4. Resultados automatizados originais (preservados)
 
@@ -85,12 +87,18 @@ npx jest tests/p3-status-alertas-sincronizacao --runInBand --json --outputFile=r
 npx jest tests/p3-status-alertas-sincronizacao --json --outputFile=results-parallel.json
 ```
 
+Resultado da execução:
+
 ```text
 Test Suites: 7 failed, 11 passed, 18 total
 Tests:       8 failed, 20 passed, 28 total
 ```
 
-Logs e JSON completos: [`automatizadas/terminal/logs/`](../evidencias/pessoa3/automatizadas/terminal/logs/) (execuções serial, paralela e verbosa) e [`automatizadas/resultados/`](../evidencias/pessoa3/automatizadas/resultados/) (JSONs do Jest). Resumos por área: [`automatizadas/resumos/`](../evidencias/pessoa3/automatizadas/resumos/). Registros do Firebase Emulator: [`automatizadas/firebase/`](../evidencias/pessoa3/automatizadas/firebase/).
+Logs e JSON completos: [`automatizadas/terminal/logs/`](../evidencias/pessoa3/automatizadas/terminal/logs/) (execuções serial, paralela e verbosa) e [`automatizadas/resultados/`](../evidencias/pessoa3/automatizadas/resultados/) (JSONs do Jest).
+
+Resumos por área: [`automatizadas/resumos/`](../evidencias/pessoa3/automatizadas/resumos/).
+
+Registros do Firebase Emulator: [`automatizadas/firebase/`](../evidencias/pessoa3/automatizadas/firebase/).
 
 ### 4.3 Estrutura dos testes automatizados
 
@@ -103,38 +111,36 @@ tests/p3-status-alertas-sincronizacao/
 └── sync-falhas/   (5 arquivos) CT-056 a CT-060
 ```
 
-A quantidade de testes Jest (28) não é a quantidade de casos funcionais (18 automatizados): um único caso pode conter vários testes parametrizados (CT-040 tem 6).
+A quantidade de testes Jest (28) não corresponde à quantidade de casos funcionais (18 automatizados): um único caso pode conter vários testes parametrizados (CT-040 tem 6).
 
 ### 4.4 Detalhamento por caso (execução automatizada)
 
-> O símbolo **\*** marcava casos aprovados no automatizado com evidência manual pendente. Para CT-035, CT-056 e CT-057 essa evidência manual foi obtida posteriormente (seção 5); o resultado automatizado original permanece registrado como estava.
-
 | CT | Título | Abordagem executada | Testes | Resultado |
-|---|---|---|---|---|
+|---|---|---|---:|---|
 | CT-029 | Marcar como consumido | Integração Firestore + RNTL | 2/2 | Aprovado |
 | CT-030 | Marcar como descartado | Integração Firestore + RNTL | 2/2 | Aprovado |
 | CT-031 | Apenas um status ativo por vez | Unitário (mock Firestore em memória) | 1/1 | Aprovado |
 | CT-032 | Alterar de ativo para descartado | Integração Firestore | 1/1 | Aprovado |
 | CT-033 | Consumido sai da lista principal | RNTL (serviço mockado) | 1/1 | Aprovado |
 | CT-034 | Descartado sai da lista principal | RNTL (serviço mockado) | 1/1 | Aprovado |
-| CT-035 | Alerta de alimento próximo ao vencimento | Unitário + fake timers | 1/1 | Aprovado\* |
+| CT-035 | Alerta de alimento próximo ao vencimento | Unitário + fake timers | 1/1 | Aprovado |
 | CT-036 | Sem alerta para consumido | Unitário + fake timers | 1/1 | Aprovado |
 | CT-037 | Sem alerta para descartado | Unitário + fake timers | 1/1 | Aprovado |
 | CT-038 | Alterar antecedência do alerta | RNTL + Firestore Emulator | 1/2 | **Reprovado** |
 | CT-039 | Desativar notificações | RNTL + unitário | 1/2 | **Reprovado** |
 | CT-040 | Respeito à antecedência configurada | Unitário + fake timers | 4/6 | **Reprovado** |
 | CT-041 | Persistência das preferências de alerta | Integração Auth + Firestore | 1/2 | **Reprovado** |
-| CT-052 | Notificação com app em segundo plano | Manual em dispositivo | — | **Bloqueado** |
-| CT-053 | Notificação com app fechado | Manual em dispositivo | — | **Bloqueado** |
-| CT-056 | Sincronizar alimento criado | Integração Firestore | 1/1 | Aprovado\* |
-| CT-057 | Sincronizar alteração realizada | Integração Firestore | 1/1 | Aprovado\* |
-| CT-058 | Perder conexão durante cadastro | RNTL com erro de rede simulado | 0/1 | **Reprovado**\* |
-| CT-059 | Perder conexão durante edição | RNTL com erro de rede simulado | 0/1 | **Reprovado**\* |
-| CT-060 | Carregar dados sem internet | RNTL com erro de rede simulado | 0/1 | **Reprovado**\* |
+| CT-052 | Notificação com app em segundo plano | Não executado | — | **Bloqueado** |
+| CT-053 | Notificação com app fechado | Não executado | — | **Bloqueado** |
+| CT-056 | Sincronizar alimento criado | Integração Firestore | 1/1 | Aprovado |
+| CT-057 | Sincronizar alteração realizada | Integração Firestore | 1/1 | Aprovado |
+| CT-058 | Perder conexão durante cadastro | RNTL com erro de rede simulado | 0/1 | **Reprovado** |
+| CT-059 | Perder conexão durante edição | RNTL com erro de rede simulado | 0/1 | **Reprovado** |
+| CT-060 | Carregar dados sem internet | RNTL com erro de rede simulado | 0/1 | **Reprovado** |
 
-Principais observações da execução automatizada (mantidas):
+Principais observações da execução automatizada:
 
-- **CT-029/CT-030:** status persistido no Firestore; o produto sai da aba Ativos e aparece na aba correspondente; o documento lido direto do emulador confere com o app.
+- **CT-029/CT-030:** status persistido no Firestore; o produto sai da aba Ativos e aparece na aba correspondente; o documento lido diretamente do emulador confere com o app.
 - **CT-031:** `updateDoc` recebeu exatamente `{ status: "consumido" }`; não há dois estados simultâneos.
 - **CT-032:** produto nasceu `ativo`, virou `descartado`, sem manter campos `ativo`/`consumido`.
 - **CT-033/CT-034:** a aba Ativos mostra só o ativo; as abas Consumidos/Descartados mostram o respectivo status.
@@ -146,7 +152,7 @@ Principais observações da execução automatizada (mantidas):
 - **CT-041:** os padrões (`notificationEnabled: true`, `daysBeforeExpiration: 3`) sobrevivem ao relogin, mas a alteração para 5 dias não persiste.
 - **CT-052/CT-053:** código atual sem registro de push token nem agendamento via `expo-notifications` (ver seção 8).
 - **CT-056/CT-057:** app e emulador conferem; sem duplicidade; a edição atualiza o mesmo documento.
-- **CT-058/CT-059/CT-060:** erro de rede simulado (`code: "unavailable"`); o app não exibe mensagem de conexão e a rejeição não é tratada.
+- **CT-058/CT-059/CT-060:** erro de rede simulado (`code: "unavailable"`); o app não exibe mensagem de conexão e a rejeição não é tratada adequadamente.
 
 ### 4.5 Observações técnicas da execução
 
@@ -172,13 +178,15 @@ Execução em dispositivo físico com Expo Go: **12 casos executados, 5 aprovado
 | CT-057 | Aprovado | Wi-Fi desligado; alteração feita em alimento existente; após a reconexão, a alteração apareceu salva. Aprovado conforme o comportamento observado. |
 | CT-058 | Reprovado | Wi-Fi desligado durante o cadastro; o modal fechou sem mensagem de erro; o alimento não apareceu imediatamente, mas apareceu após a reconexão. Reprovado pela ausência de feedback adequado e pelo fechamento do formulário diante da falha. |
 | CT-059 | Reprovado | Quantidade de alimento existente alterada; Wi-Fi desligado; ao salvar, o formulário permaneceu aberto, sem mensagem de erro; após a reconexão, o formulário fechou e a quantidade foi atualizada. Reprovado pela ausência de feedback adequado e pelo comportamento durante a falha. |
-| CT-060 | Reprovado (com ressalva) | Com o Wi-Fi desligado, a lista continuou aparecendo e não houve mensagem de erro; a tela de edição abriu, mas o formulário apresentou comportamento anormal e permaneceu aberto; mesmo após a reconexão o formulário não fechou conforme esperado. Ver divergência na seção 9. |
+| CT-060 | Reprovado (com ressalva) | Com o Wi-Fi desligado, a lista continuou aparecendo e não houve mensagem de erro; a tela de edição abriu, mas o formulário apresentou comportamento anormal e permaneceu aberto mesmo após a reconexão. Ver divergência na seção 9. |
 
 Observações importantes:
 
-- **CT-058:** o alimento **não foi perdido**; ele apareceu após a reconexão. O defeito é a ausência de feedback e o fechamento do modal durante a falha.
-- **CT-059:** a alteração **foi concluída** após a reconexão. O defeito é a ausência de feedback e o comportamento do formulário durante a falha.
-- As descrições acima são as registradas pelo responsável pela execução; detalhes de aparelho, data e conta não foram informados (seção 3.2).
+- **CT-056/CT-057:** esses casos avaliaram a realização e a sincronização das operações após a reconexão. O comportamento observado foi considerado aprovado.
+- **CT-058/CT-059:** esses casos avaliaram também o feedback apresentado ao usuário durante a operação offline. Apesar de os dados terem aparecido ou sido atualizados após a reconexão, os testes foram reprovados pela ausência de feedback adequado durante a desconexão.
+- **CT-058:** o alimento **não foi perdido**; ele apareceu após a reconexão e foi confirmado sem duplicidade. O defeito é a ausência de feedback e o fechamento do modal durante a falha.
+- **CT-059:** a alteração **foi concluída** após a reconexão e a quantidade permaneceu salva. O defeito é a ausência de feedback e o comportamento do formulário durante a falha.
+- As descrições acima são as registradas pelo responsável pela execução. Os dados do aparelho, sistema, data e conta estão documentados na seção 3.2.
 
 ## 6. Tabela consolidada dos casos
 
@@ -190,7 +198,7 @@ Observações importantes:
 | CT-032 | Aprovado | Não previsto | **Aprovado** | Coberto apenas por automação |
 | CT-033 | Aprovado | Não previsto | **Aprovado** | Coberto apenas por automação |
 | CT-034 | Aprovado | Não previsto | **Aprovado** | Coberto apenas por automação |
-| CT-035 | Aprovado\* | Aprovado | **Aprovado** | Evidência manual agora disponível |
+| CT-035 | Aprovado | Aprovado | **Aprovado** | Evidência manual disponível |
 | CT-036 | Aprovado | Aprovado | **Aprovado** | Sem print manual |
 | CT-037 | Aprovado | Aprovado | **Aprovado** | Sem print manual |
 | CT-038 | Reprovado | Reprovado | **Reprovado** | BUG-P3-01; print manual disponível |
@@ -199,40 +207,117 @@ Observações importantes:
 | CT-041 | Reprovado | Reprovado | **Reprovado** | BUG-P3-01; sem print manual |
 | CT-052 | Bloqueado | Não executado | **Bloqueado / não implementado** | Limitação de escopo e orçamento (push); não é defeito |
 | CT-053 | Bloqueado | Não executado | **Bloqueado / não implementado** | Limitação de escopo e orçamento (push); não é defeito |
-| CT-056 | Aprovado\* | Aprovado | **Aprovado** | Sincronização após reconexão; sem print manual |
-| CT-057 | Aprovado\* | Aprovado | **Aprovado** | Alteração salva após reconexão; sem print manual |
+| CT-056 | Aprovado | Aprovado | **Aprovado** | Sincronização após reconexão; sem print manual |
+| CT-057 | Aprovado | Aprovado | **Aprovado** | Alteração salva após reconexão; sem print manual |
 | CT-058 | Reprovado | Reprovado | **Reprovado** | BUG-P3-04; alimento apareceu após reconexão |
 | CT-059 | Reprovado | Reprovado | **Reprovado** | BUG-P3-05; alteração concluída após reconexão |
-| CT-060 | Reprovado | Reprovado (ressalva) | **Reprovado** | BUG-P3-06 confirmado automaticamente, não reproduzido da mesma forma no manual (seção 9) |
+| CT-060 | Reprovado | Reprovado (ressalva) | **Reprovado** | BUG-P3-06; divergência entre automação e manual (seção 9) |
 
-Resumo consolidado por caso: **11 aprovados, 7 reprovados e 2 bloqueados**. As duas modalidades concordaram na direção do resultado em todos os casos executados manualmente; o CT-060 diferiu no comportamento observado (seção 9).
+Resumo consolidado por caso: **11 aprovados, 7 reprovados e 2 bloqueados**.
+
+As duas modalidades concordaram na classificação final dos casos executados manualmente. Entretanto, o CT-060 apresentou diferenças no comportamento observado: a lista vazia foi reproduzida na execução automatizada, mas não no teste manual. Os demais comportamentos estão detalhados nas seções 5 e 9.
 
 ## 7. Defeitos identificados (BUG-P3-01 a BUG-P3-06)
 
-| ID | Caso(s) | Título | Severidade | Confirmação | Resultado esperado | Resultado obtido |
-|---|---|---|---|---|---|---|
-| BUG-P3-01 | CT-038, CT-041 | Preferências de alerta não são persistidas | Alta | Automática e manual | Após salvar 5 dias e relogar/reabrir, `daysBeforeExpiration = 5` | Permanece 3; alteração só existe em estado local |
-| BUG-P3-02 | CT-039 | Desativar alertas não impede sua geração | Alta | Automática e manual | Com alertas desativados, `generate` retorna 0 | Retorna 1 alerta normalmente |
-| BUG-P3-03 | CT-040 | Antecedência configurada não é respeitada | Alta | Automática e manual | Com 3 dias configurados, validades em 4/5 dias não alertam | Alerta qualquer validade ≤ 7 dias (limite fixo) |
-| BUG-P3-04 | CT-058 | Cadastro offline sem feedback adequado | Alta | Automática e manual | Modal permanece/avisa erro de conexão; nenhum dado é criado | Modal fecha sem aviso; rejeição não tratada; alimento apareceu após reconexão |
-| BUG-P3-05 | CT-059 | Edição offline sem feedback adequado | Alta | Automática e manual | Formulário avisa erro de conexão e preserva os dados | Nenhum aviso; rejeição não tratada; alteração concluída após reconexão |
-| BUG-P3-06 | CT-060 | Falha ao carregar alimentos é confundida com lista vazia | Alta | Automática (não reproduzido da mesma forma no manual) | Mensagem de indisponibilidade/erro ao carregar | Mostra "Nenhum produto ativo" na simulação automatizada |
+| ID | Caso(s) | Título | Severidade | Issue no GitHub | Confirmação |
+|---|---|---|---|---|---|
+| BUG-P3-01 | CT-038, CT-041 | Preferências de alerta não são persistidas | Alta | #5 | Automática e manual |
+| BUG-P3-02 | CT-039 | Desativar alertas não impede sua geração | Alta | #6 | Automática e manual |
+| BUG-P3-03 | CT-040 | Antecedência configurada não é respeitada | Alta | #7 | Automática e manual |
+| BUG-P3-04 | CT-058 | Cadastro offline sem feedback adequado | Alta | #8 | Automática e manual |
+| BUG-P3-05 | CT-059 | Edição offline sem feedback adequado | Alta | #9 | Automática e manual |
+| BUG-P3-06 | CT-060 | Falha ao carregar alimentos é confundida com lista vazia | Alta | #10 | Automática; não reproduzido da mesma forma no manual |
 
-As seis fichas de defeito estão preenchidas na [ficha de coleta](../fichas/ficha-coleta-pessoa3.docx). Nenhum defeito foi corrigido.
+As seis fichas de defeito estão preenchidas na [ficha de coleta](../fichas/ficha-coleta-pessoa3.docx). As respectivas issues foram criadas no GitHub, de #5 a #10. Nenhum defeito foi corrigido até o momento.
+
+### 7.1 BUG-P3-01 — Preferências de alerta não são persistidas ao salvar
+
+- **Número:** BUG-P3-01
+- **Casos:** CT-038 e CT-041
+- **Issue:** #5
+- **Severidade:** Alta
+- **Passos para reproduzir:** Perfil → Preferências de Alertas → selecionar 5 dias → Salvar → consultar `userSettings/{uid}` → sair/entrar ou fechar/abrir o app → reabrir as preferências.
+- **Resultado esperado:** `userSettings.daysBeforeExpiration = 5` após salvar e após novo login/abertura.
+- **Resultado obtido:** o valor permaneceu em 3 dias apesar da seleção de 5 dias. A alteração existiu apenas no estado local do `ProfileScreen`, que exibe o Alert de sucesso.
+- **Impacto:** o usuário acredita que alterou a antecedência, mas o valor anterior continua sendo utilizado.
+- **Evidência:** print manual CT-038 (`CT-038_preferencia-nao-persistida.png`, Figura 2) e evidência automatizada no relatório.
+
+### 7.2 BUG-P3-02 — Alertas continuam ativos após a desativação
+
+- **Número:** BUG-P3-02
+- **Caso:** CT-039
+- **Issue:** #6
+- **Severidade:** Alta
+- **Passos para reproduzir:** Perfil → Preferências de Alertas → desligar “Alertas Ativos” e salvar → gerar alertas para alimento ativo vencendo em 2 dias.
+- **Resultado esperado:** nenhum alerta deve ser gerado com os alertas desativados.
+- **Resultado obtido:** foi gerado 1 alerta “Vence em 2 dia(s)” (tipo `warning`), mesmo com alertas desativados. A configuração também não foi mantida.
+- **Impacto:** o usuário continua recebendo alertas que acreditou ter desativado.
+- **Evidência:** sem print manual; evidência automatizada no relatório.
+
+### 7.3 BUG-P3-03 — Antecedência configurada não é respeitada
+
+- **Número:** BUG-P3-03
+- **Caso:** CT-040
+- **Issue:** #7
+- **Severidade:** Alta
+- **Passos para reproduzir:** configurar 3 dias de antecedência → gerar alertas para alimentos ativos vencendo em 4 e 5 dias.
+- **Resultado esperado:** nenhum alerta para validades de 4 e 5 dias.
+- **Resultado obtido:** alertas gerados para alimentos vencendo em 4 e 5 dias, apesar da configuração de 3 dias (limite fixo de 7 dias no serviço).
+- **Impacto:** alertas antecipados demais; a preferência do usuário não tem efeito.
+- **Evidência:** print manual CT-040 (`CT-040_antecedencia-desrespeitada.png`, Figura 3) e evidência automatizada no relatório.
+
+### 7.4 BUG-P3-04 — Cadastro offline não apresenta feedback adequado
+
+- **Número:** BUG-P3-04
+- **Caso:** CT-058
+- **Issue:** #8
+- **Severidade:** Alta
+- **Passos para reproduzir:** abrir o cadastro de produto → preencher campos válidos → desligar o Wi-Fi → salvar (ou simular erro de rede).
+- **Dados usados:** “Arroz CT058”, Laticínio, data 31/12/2026, quantidade 1, unidade Unidade.
+- **Resultado esperado:** o aplicativo deve informar claramente quando não houver conexão e apresentar o estado da operação. Caso o cadastro fique pendente, deve informar que será sincronizado após a reconexão, sem gerar duplicidade.
+- **Resultado obtido:** manualmente, o modal fechou sem apresentar mensagem de erro. O alimento apareceu após a reconexão e foi confirmado sem duplicidade. Na automação, a rejeição `network unavailable` ocorreu sem tratamento adequado.
+- **Impacto:** o usuário não recebe informação adequada sobre o estado do cadastro durante a desconexão.
+- **Evidência:** sem print manual; evidência automatizada no relatório.
+
+### 7.5 BUG-P3-05 — Edição offline não apresenta feedback adequado
+
+- **Número:** BUG-P3-05
+- **Caso:** CT-059
+- **Issue:** #9
+- **Severidade:** Alta
+- **Passos para reproduzir:** abrir um produto ativo → alterar a quantidade → desligar o Wi-Fi → salvar (ou simular erro de rede).
+- **Dados usados:** produto “Arroz CT059”; alteração de quantidade.
+- **Resultado esperado:** o aplicativo deve informar a ausência de conexão, apresentar o estado da edição e preservar os dados informados para que o usuário saiba se a operação foi concluída ou ficou pendente.
+- **Resultado obtido:** manualmente, o formulário permaneceu aberto sem mensagem de erro durante a desconexão. Após a reconexão, a edição foi concluída e a quantidade permaneceu salva. Na automação, a rejeição `network unavailable` ocorreu sem tratamento adequado.
+- **Impacto:** o usuário não recebe informação adequada sobre o estado da edição durante a desconexão.
+- **Evidência:** sem print manual; evidência automatizada no relatório.
+
+### 7.6 BUG-P3-06 — Falha ao carregar alimentos é confundida com lista vazia
+
+- **Número:** BUG-P3-06
+- **Caso:** CT-060
+- **Issue:** #10
+- **Severidade:** Alta
+- **Passos para reproduzir:** abrir a `HomeScreen` com `getAll` rejeitando erro de rede (automatizado) → repetir com o Wi-Fi desligado no dispositivo (manual).
+- **Dados usados:** `productsService.getAll` rejeitando com `network unavailable`; Wi-Fi desligado no manual.
+- **Resultado esperado:** mensagem de indisponibilidade ou erro ao carregar.
+- **Resultado obtido:** automatizado: a tela exibiu “Nenhum produto ativo” e a rejeição ocorreu sem tratamento adequado. Manual: a lista continuou visível, sem mensagem; o formulário de edição apresentou comportamento anormal e permaneceu aberto após a reconexão.
+- **Impacto:** o usuário pode não ser avisado quando os dados não puderem ser carregados.
+- **Evidência:** sem print manual; evidência automatizada no relatório.
 
 Reprodução resumida:
 
 - **BUG-P3-01:** Perfil → Preferências de Alertas → 5 dias → Salvar → consultar `userSettings/{uid}` (permanece 3) → sair/entrar ou fechar/abrir o app → reabrir (volta a 3).
-- **BUG-P3-02:** desligar "Alertas Ativos" → Salvar → gerar alerta para alimento ativo vencendo em 2 dias (retorna 1 alerta).
+- **BUG-P3-02:** desligar “Alertas Ativos” → Salvar → gerar alerta para alimento ativo vencendo em 2 dias (retorna 1 alerta).
 - **BUG-P3-03:** configurar 3 dias → alimento vencendo em 4 ou 5 dias ainda gera alerta.
-- **BUG-P3-04/05/06:** desligar o Wi-Fi (manual) ou simular `code: "unavailable"` (automatizado) em `create`/`update`/`getAll`; observar ausência de mensagem e o estado da interface.
+- **BUG-P3-04/05/06:** desligar o Wi-Fi (manual) ou simular `code: "unavailable"` (automatizado) em `create`/`update`/`getAll`; observar a ausência de mensagem e o estado da interface.
 
 ## 8. Limitação conhecida: notificações push (CT-052 e CT-053)
 
 A equipe decidiu **não implementar notificações push** por causa do custo adicional da infraestrutura necessária. Como consequência:
 
 - **CT-052** (notificação com o app em segundo plano) e **CT-053** (notificação com o app fechado) permanecem **bloqueados / não implementados**.
-- Essa é uma **limitação conhecida de escopo e orçamento**, e **não um defeito** a ser corrigido. Não há BUG ou LAC associado a ele na contagem de defeitos.
+- Essa é uma **limitação conhecida de escopo e orçamento**, e **não um defeito** a ser corrigido. Não há BUG ou LAC associado a ela na contagem de defeitos.
 - Os **alertas internos exibidos na interface** continuam sendo implementados e testados normalmente (CT-035 a CT-041) e **não devem ser confundidos com notificações push**.
 - A inspeção do código não encontrou integração com `expo-notifications`, agendamento de notificações locais ou registro de tokens de push nas pastas `src/` e `app/`.
 
@@ -244,8 +329,8 @@ O CT-060 apresentou comportamentos diferentes nas duas modalidades:
 
 | Modalidade | Cenário | O que aconteceu |
 |---|---|---|
-| Automatizada | `productsService.getAll` rejeitando com erro de rede simulado | A tela exibiu a lista vazia ("Nenhum produto ativo"), como se não houvesse dados, em vez de informar a falha |
-| Manual | Wi-Fi desligado no dispositivo | Os alimentos continuaram visíveis na lista, sem mensagem de erro; a tela de edição abriu, mas o formulário ficou anormal e permaneceu aberto mesmo após a reconexão |
+| Automatizada | `productsService.getAll` rejeitando com erro de rede simulado | A tela exibiu a lista vazia (“Nenhum produto ativo”), como se não houvesse dados, em vez de informar a falha. |
+| Manual | Wi-Fi desligado no dispositivo | Os alimentos continuaram visíveis na lista, sem mensagem de erro; a tela de edição abriu, mas o formulário ficou anormal e permaneceu aberto mesmo após a reconexão. |
 
 Registros expressos:
 
@@ -288,7 +373,7 @@ Foram produzidas **4 capturas PNG reais** de um terminal real (gnome-terminal em
 |---|---|
 | [`jest-resumo-geral.png`](../evidencias/pessoa3/automatizadas/terminal/capturas/jest-resumo-geral.png) | Suíte completa: `Test Suites: 7 failed, 11 passed, 18 total` / `Tests: 8 failed, 20 passed, 28 total` + comando executado |
 | [`jest-testes-falhos-alertas.png`](../evidencias/pessoa3/automatizadas/terminal/capturas/jest-testes-falhos-alertas.png) | Falha do CT-038 com nome do teste, `Expected: 5` / `Received: 3` e quadro de código |
-| [`jest-testes-falhos-sincronizacao.png`](../evidencias/pessoa3/automatizadas/terminal/capturas/jest-testes-falhos-sincronizacao.png) | Falha do CT-058 com a mensagem `Unable to find an element with text: /sem conex[ãa]o|.../` e início da árvore de componentes |
+| [`jest-testes-falhos-sincronizacao.png`](../evidencias/pessoa3/automatizadas/terminal/capturas/jest-testes-falhos-sincronizacao.png) | Falha do CT-058 com a mensagem `Unable to find an element with text: /sem conex[ãa]|.../` e início da árvore de componentes |
 | [`jest-testes-aprovados.png`](../evidencias/pessoa3/automatizadas/terminal/capturas/jest-testes-aprovados.png) | Suítes aprovadas: `Test Suites: 11 passed` / `Tests: 13 passed` |
 
 ![Resumo geral do Jest](../evidencias/pessoa3/automatizadas/terminal/capturas/jest-resumo-geral.png)
@@ -311,10 +396,21 @@ Textos complementares (não substituem os PNGs): os arquivos `.txt` com o conte�
 
 ## 12. Conclusão da execução
 
-Houverem **20 casos** atribuídos. Na **execução automatizada original**, 11 foram aprovados, 7 reprovados e 2 bloqueados (28 testes Jest: 20 aprovados e 8 reprovados). Nos **testes manuais em dispositivo físico**, dos 12 casos executados, 5 foram aprovados e 7 reprovados. O consolidado por caso permanece **11 aprovados, 7 reprovados e 2 bloqueados**.
+Foram atribuídos **20 casos**. Na **execução automatizada original**, 11 foram aprovados, 7 reprovados e 2 bloqueados (28 testes Jest: 20 aprovados e 8 reprovados). Nos **testes manuais em dispositivo físico**, dos 12 casos executados, 5 foram aprovados e 7 reprovados. O consolidado por caso permanece **11 aprovados, 7 reprovados e 2 bloqueados**.
 
-Foram identificados **seis defeitos** (BUG-P3-01 a BUG-P3-06), todos de severidade Alta: três relacionados a alertas e preferências e três relacionados a falhas de conexão. Cinco foram confirmados nas duas modalidades; o BUG-P3-06 foi confirmado apenas automaticamente. **Nenhum defeito foi corrigido.**
+Foram identificados **seis defeitos** (BUG-P3-01 a BUG-P3-06), todos registrados como severidade Alta: três relacionados a alertas e preferências e três relacionados a falhas de conexão. Cinco foram confirmados nas duas modalidades; o BUG-P3-06 foi confirmado apenas automaticamente. **Nenhum defeito foi corrigido.**
+
+As issues correspondentes foram abertas no GitHub:
+
+- BUG-P3-01: #5
+- BUG-P3-02: #6
+- BUG-P3-03: #7
+- BUG-P3-04: #8
+- BUG-P3-05: #9
+- BUG-P3-06: #10
 
 CT-052 e CT-053 permanecem bloqueados por uma **decisão de escopo e orçamento** (notificações push não implementadas), que é uma limitação conhecida e não um defeito. Os alertas internos do app continuam cobertos normalmente.
 
-Ressalvas: apenas CT-035, CT-038 e CT-040 possuem prints manuais; os demais resultados manuais estão registrados em texto, sem imagem. As capturas de terminal documentam a execução automatizada de 08/12/2026. 
+Ressalvas: apenas CT-035, CT-038 e CT-040 possuem prints manuais; os demais resultados manuais estão registrados em texto, sem imagem. As capturas de terminal documentam a execução automatizada de 08/12/2026.
+
+Os retestes dos seis defeitos permanecem pendentes, pois nenhuma correção foi realizada até o momento.
