@@ -6,7 +6,7 @@
 
 ## 1. O que já está pronto
 
-A branch `test/setup-ambiente` já contém a infraestrutura compartilhada, mas **nenhum caso de teste foi implementado**.
+Na criação da infraestrutura compartilhada, a branch `test/setup-ambiente` continha apenas a base técnica (dependências e configurações), mas **nenhum caso de teste havia sido implementado**. Essa era a situação original daquela branch e **não reflete o estado atual do repositório**, que já possui testes implementados nas pastas de cada pessoa.
 
 ### Dependências de teste instaladas
 
@@ -262,21 +262,21 @@ Sugestão de ordem:
 3. Edição e exclusão.
 4. Desempenho e fluxo E2E.
 
-### Pessoa 3 — status, alertas e sincronização
+### Johnny — status, alertas e sincronização
 
-Pasta sugerida: `tests/p3-status-alertas-sincronizacao/`
+Diretório dos testes: `tests/p3-status-alertas-sincronizacao/` (subpastas `status/`, `alertas/`, `sync-falhas/`, além de `helpers.ts` e `network-setup.ts`).
 
-Casos do plano: CT-029 a CT-041, CT-052, CT-053 e CT-056 a CT-060.
+Casos do plano: CT-029 a CT-041, CT-052, CT-053 e CT-056 a CT-060 (20 casos).
 
-Sugestão de ordem:
+Situação resumida (08/12/2026): 18 casos automatizados (11 aprovados e 7 reprovados) e 2 bloqueados (CT-052 e CT-053, por decisão de escopo e orçamento — não são defeitos). Nos 12 casos executados manualmente, 5 aprovados e 7 reprovados. Consolidado por caso: 11 aprovados, 7 reprovados e 2 bloqueados. Foram registrados seis defeitos (BUG-P3-01 a BUG-P3-06), nenhum corrigido.
 
-1. Status dos alimentos.
-2. Alertas.
-3. Sincronização.
-4. Falhas de conexão.
-5. Notificações em segundo plano e com app fechado.
+Documentos e evidências:
 
-Essa ordem é apenas uma sugestão. Cada pessoa pode reorganizar os arquivos e a sequência como achar melhor.
+- Relatório principal: [`../docs/testes/resultados/p3-resultados.md`](../docs/testes/resultados/p3-resultados.md)
+- Pasta de evidências: [`../docs/testes/evidencias/pessoa3/`](../docs/testes/evidencias/pessoa3/)
+- Ficha de coleta: [`../docs/testes/fichas/ficha-coleta-pessoa3.docx`](../docs/testes/fichas/ficha-coleta-pessoa3.docx)
+
+Os detalhes de resultados, a descrição dos defeitos e o inventário de evidências ficam no relatório principal.
 
 ---
 
@@ -327,19 +327,3 @@ Se precisar alterar um arquivo compartilhado, avise o grupo e faça uma alteraç
 - Use usuários e dados próprios por pessoa para evitar conflito entre os testes.
 - Casos que dependam de iOS, dispositivo físico, proxy ou profiler devem ser registrados como bloqueados quando a ferramenta não estiver disponível.
 - As pastas com `.gitkeep` podem continuar assim até receberem os primeiros arquivos.
-
----
-
-## 9. O que ainda não existe
-
-Ainda **não** foram criados:
-
-- casos de teste;
-- seeds ou massas de dados;
-- usuários fictícios;
-- fluxos Maestro;
-- evidências;
-- relatórios;
-- templates de PR.
-
-Esses itens fazem parte do trabalho individual de cada integrante.
