@@ -249,18 +249,21 @@ Sugestão de ordem:
 3. Segurança e sessão.
 4. Compatibilidade e responsividade.
 
-### Pessoa 2 — gerenciamento de alimentos
+### Ennoile — gerenciamento de alimentos
 
-Pasta sugerida: `tests/p2-gerenciamento-alimentos/`
+Diretório dos testes: `tests/p2-gerenciamento-alimentos/` (arquivos de cadastro, visualização, edição/exclusão, desempenho e fluxo principal).
 
-Casos do plano: CT-013 a CT-028, CT-045 a CT-047 e CT-055.
+Casos do plano: CT-013 a CT-028, CT-045 a CT-047 e CT-055 (20 casos).
 
-Sugestão de ordem:
+Situação resumida (09/12/2026): 20 casos automatizados, com 14 aprovados e 6 reprovados. Os testes manuais em Samsung Galaxy S20 FE, Android, executados em 08/12/2026 com a conta `Ennoile`, tiveram 16 aprovados, 2 parciais e 2 reprovados. Consolidado por caso: 14 aprovados, 2 parciais e 4 reprovados. Foram registrados dois defeitos principais (BUG-P2-01 e BUG-P2-02), nenhum corrigido.
 
-1. Cadastro de alimento.
-2. Listagem e seleção.
-3. Edição e exclusão.
-4. Desempenho e fluxo E2E.
+Documentos e evidências:
+
+- Relatório principal: [`../docs/testes/resultados/p2-resultados.md`](../docs/testes/resultados/p2-resultados.md)
+- Pasta de evidências: [`../docs/testes/evidencias/pessoa2/`](../docs/testes/evidencias/pessoa2/)
+- Prints dos testes manuais: [`../docs/testes/evidencias/pessoa2/imagens/`](../docs/testes/evidencias/pessoa2/imagens/)
+
+Os detalhes dos resultados, as divergências entre testes automatizados e manuais, a descrição dos defeitos e o inventário de evidências ficam no relatório principal.
 
 ### Johnny — status, alertas e sincronização
 
