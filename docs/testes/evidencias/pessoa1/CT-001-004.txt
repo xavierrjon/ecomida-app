@@ -1,0 +1,112 @@
+﻿node.exe : FAIL tests/p1-autenticacao-dicas-seguranca/autenticacao/CT-001-004-cadastro.component.test.tsx
+No linha:1 caractere:1
++ & "C:\Program Files\nodejs/node.exe" "C:\Program Files\nodejs/node_mo ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (FAIL tests/p1-a...ponent.test.tsx:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  CT-001 - Cadastro com dados v├ílidos
+    ÔêÜ cria a conta e abre a tela principal (618 ms)
+    ├ù informa que o cadastro foi realizado (1040 ms)
+  CT-002 - Campo obrigat├│rio vazio
+    ÔêÜ n├úo cria a conta sem o nome (19 ms)
+  CT-003 - E-mail em formato inv├ílido
+    ÔêÜ mostra o erro e n├úo avan├ºa (20 ms)
+  CT-004 - E-mail j├í existente
+    ÔêÜ informa que o e-mail j├í est├í cadastrado (21 ms)
+
+  ÔùÅ CT-001 - Cadastro com dados v├ílidos ÔÇ║ informa que o cadastro foi realizado
+
+    Unable to find an element with text: /sucesso|cadastro (foi )?realizado/i
+
+    [36m<View>[39m
+      [36m<RCTScrollView>[39m
+        [36m<View>[39m
+          [36m<View>[39m
+            [36m<View[39m
+              [33maccessible[39m=[32m{true}[39m
+            [36m/>[39m
+          [36m</View>[39m
+          [36m<View>[39m
+            [36m<View>[39m
+              [36m<Text>[39m
+                [0mCadastre-se[0m
+              [36m</Text>[39m
+              [36m<View>[39m
+                [36m<TextInput[39m
+                  [33mplaceholder[39m=[32m"Nome completo"[39m
+                  [33mvalue[39m=[32m"Maria da Silva"[39m
+                [36m/>[39m
+              [36m</View>[39m
+              [36m<View>[39m
+                [36m<TextInput[39m
+                  [33mplaceholder[39m=[32m"Email"[39m
+                  [33mvalue[39m=[32m"maria.teste2@exemplo.com"[39m
+                [36m/>[39m
+              [36m</View>[39m
+              [36m<View>[39m
+                [36m<TextInput[39m
+                  [33mplaceholder[39m=[32m"Senha"[39m
+                  [33mvalue[39m=[32m"Teste@12345"[39m
+                [36m/>[39m
+                [36m<View[39m
+                  [33maccessible[39m=[32m{true}[39m
+                [36m/>[39m
+              [36m</View>[39m
+              [36m<View>[39m
+                [36m<TextInput[39m
+                  [33mplaceholder[39m=[32m"Confirmar senha"[39m
+                  [33mvalue[39m=[32m"Teste@12345"[39m
+                [36m/>[39m
+                [36m<View[39m
+                  [33maccessible[39m=[32m{true}[39m
+                [36m/>[39m
+              [36m</View>[39m
+              [36m<View[39m
+                [33maccessibilityState[39m=[32m{
+                  {
+                    "disabled": false,
+                  }
+                }[39m
+                [33maccessible[39m=[32m{true}[39m
+              [36m>[39m
+                [36m<Text>[39m
+                  [0mCadastrar[0m
+                [36m</Text>[39m
+              [36m</View>[39m
+              [36m<View>[39m
+                [36m<View[39m
+                  [33maccessible[39m=[32m{true}[39m
+                [36m>[39m
+                  [36m<Text>[39m
+                    [0mJ├í possui conta?[0m
+                    [36m<Text>[39m
+                      [0m Entrar[0m
+                    [36m</Text>[39m
+                  [36m</Text>[39m
+                [36m</View>[39m
+              [36m</View>[39m
+            [36m</View>[39m
+          [36m</View>[39m
+        [36m</View>[39m
+      [36m</RCTScrollView>[39m
+    [36m</View>[39m
+
+    [0m [90m 75 |[39m
+     [90m 76 |[39m     expect(
+    [31m[1m>[22m[39m[90m 77 |[39m       [36mawait[39m screen[33m.[39mfindByText([35m/sucesso|cadastro (foi 
+)?realizado/i[39m)[33m,[39m
+     [90m    |[39m                    [31m[1m^[22m[39m
+     [90m 78 |[39m     )[33m.[39mtoBeTruthy()[33m;[39m
+     [90m 79 |[39m   })[33m;[39m
+     [90m 80 |[39m })[33m;[39m[0m
+
+      at Object.findByText (tests/p1-autenticacao-dicas-seguranca/autenticacao/CT-001-004-cadastro.component.test.tsx:77:20)
+      at asyncGeneratorStep (node_modules/@babel/runtime/helpers/asyncToGenerator.js:3:17)
+      at _next (node_modules/@babel/runtime/helpers/asyncToGenerator.js:17:9)
+
+Test Suites: 1 failed, 1 total
+Tests:       1 failed, 4 passed, 5 total
+Snapshots:   0 total
+Time:        3.36 s, estimated 7 s
+Ran all test suites matching CT-001-004.
