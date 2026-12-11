@@ -1,0 +1,38 @@
+johnny@aspire5:~/Estudos/faculdade/ecomida-app <test/p3-status-alertas-sync*>
+> cd /home/johnny/Estudos/faculdade/ecomida-app && npx jest tests/p3-status-alertas-sincronizacao/alertas/CT-038-alterar-antecedencia.test.tsx --runIn
+Band
+ FAIL  tests/p3-status-alertas-sincronizacao/alertas/CT-038-alterar-antecedencia.test.tsx
+  ● CT-038 – Alterar antecedência do alerta (RF13) › persiste a antecedência alterada para 5 dias (RN07)
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 5
+    Received: 3
+
+      119 |     const persistido =
+      120 |       configuracoes?.daysBeforeExpiration ?? configuracoes?.daysBefore;
+    > 121 |     expect(persistido).toBe(5);
+          |                        ^
+      122 |   });
+      123 | });
+      124 |
+
+      at Object.toBe (tests/p3-status-alertas-sincronizacao/alertas/CT-038-alterar-antecedencia.test.tsx:121:24)
+      at asyncGeneratorStep (node_modules/@babel/runtime/helpers/asyncToGenerator.js:3:17)
+      at _next (node_modules/@babel/runtime/helpers/asyncToGenerator.js:17:9)
+
+Test Suites: 1 failed, 1 total
+Tests:       1 failed, 1 passed, 2 total
+Snapshots:   0 total
+Time:        2.667 s, estimated 3 s
+Ran all test suites matching tests/p3-status-alertas-sincronizacao/alertas/CT-038-alterar-antecedencia.test.tsx.
+johnny@aspire5:~/Estudos/faculdade/ecomida-app <test/p3-status-alertas-sync*>
+>
+
+
+
+
+
+
+
+
