@@ -1,0 +1,671 @@
+johnny@aspire5:~/Estudos/faculdade/ecomida-app <test/p3-status-alertas-sync*>
+> cd /home/johnny/Estudos/faculdade/ecomida-app && npx jest tests/p3-status-alertas-sincronizacao --runInBand --verbose
+ FAIL  tests/p3-status-alertas-sincronizacao/alertas/CT-041-persistencia-preferencias.test.tsx
+  ● CT-041 – Persistência das preferências de alerta (RN07) › mantém a antecedência alterada para 5 dias após sair e entrar
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 5
+    Received: 3
+
+      120 |       configuracoes?.daysBeforeExpiration ?? configuracoes?.daysBefore;
+      121 |
+    > 122 |     expect(persistido).toBe(5);
+          |                        ^
+      123 |   });
+      124 | });
+      125 |
+
+      at Object.toBe (tests/p3-status-alertas-sincronizacao/alertas/CT-041-persistencia-preferencias.test.tsx:122:24)
+      at asyncGeneratorStep (node_modules/@babel/runtime/helpers/asyncToGenerator.js:3:17)
+      at _next (node_modules/@babel/runtime/helpers/asyncToGenerator.js:17:9)
+
+ FAIL  tests/p3-status-alertas-sincronizacao/alertas/CT-038-alterar-antecedencia.test.tsx
+  ● CT-038 – Alterar antecedência do alerta (RF13) › persiste a antecedência alterada para 5 dias (RN07)
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 5
+    Received: 3
+
+      119 |     const persistido =
+      120 |       configuracoes?.daysBeforeExpiration ?? configuracoes?.daysBefore;
+    > 121 |     expect(persistido).toBe(5);
+          |                        ^
+      122 |   });
+      123 | });
+      124 |
+
+      at Object.toBe (tests/p3-status-alertas-sincronizacao/alertas/CT-038-alterar-antecedencia.test.tsx:121:24)
+      at asyncGeneratorStep (node_modules/@babel/runtime/helpers/asyncToGenerator.js:3:17)
+      at _next (node_modules/@babel/runtime/helpers/asyncToGenerator.js:17:9)
+
+ FAIL  tests/p3-status-alertas-sincronizacao/sync-falhas/CT-058-falha-conexao-cadastro.test.tsx
+  ● CT-058 – Perder conexão durante cadastro › informa o usuário e não cria dado quando o cadastro falha por rede
+
+    Unable to find an element with text: /sem conex[ãa]o|sem internet|indispon[íi]vel|n[ãa]o foi poss[íi]vel|falha (de )?conex[ãa]o|erro de conex[ãa]o
+/i
+
+    <View>
+      <View>
+        <Image />
+        <View>
+          <View
+            accessible={true}
+          >
+            <Text>
+              bell-outline
+            </Text>
+          </View>
+          <View
+            accessible={true}
+          >
+            <View>
+              <Text>
+                account
+              </Text>
+            </View>
+          </View>
+        </View>
+      </View>
+      <Text>
+        Meus Produtos
+      </Text>
+      <View>
+        <Text>
+          search
+        </Text>
+        <TextInput
+          placeholder="Buscar alimento..."
+          value=""
+        />
+      </View>
+      <View>
+        <View
+          accessible={true}
+        >
+          <Text>
+            Ativos (
+            0
+            )
+          </Text>
+        </View>
+        <View
+          accessible={true}
+        >
+          <Text>
+            Consumidos (
+            0
+            )
+          </Text>
+        </View>
+        <View
+          accessible={true}
+        >
+          <Text>
+            Descartados (
+            0
+            )
+          </Text>
+        </View>
+      </View>
+      <RCTScrollView>
+        <View>
+          <View>
+            <View>
+              <Text>
+                fridge-outline
+              </Text>
+            </View>
+            <Text>
+              Nenhum produto ativo
+            </Text>
+            <Text>
+              Clique em + para adicionar seu primeiro alimento.
+            </Text>
+          </View>
+        </View>
+      </RCTScrollView>
+      <View
+        accessible={true}
+      >
+        <Text>
+          plus
+        </Text>
+      </View>
+    </View>
+
+       98 |     // O esperado é uma mensagem de falha de conexão/indisponibilidade.
+       99 |     expect(
+    > 100 |       await tela.findByText(
+          |                  ^
+      101 |         /sem conex[ãa]o|sem internet|indispon[íi]vel|n[ãa]o foi poss[íi]vel|falha (de )?conex[ãa]o|erro de conex[ãa]o/i,
+      102 |       ),
+      103 |     ).toBeTruthy();
+
+      at Object.findByText (tests/p3-status-alertas-sincronizacao/sync-falhas/CT-058-falha-conexao-cadastro.test.tsx:100:18)
+      at asyncGeneratorStep (node_modules/@babel/runtime/helpers/asyncToGenerator.js:3:17)
+      at _next (node_modules/@babel/runtime/helpers/asyncToGenerator.js:17:9)
+
+  ● CT-058 – Perder conexão durante cadastro › informa o usuário e não cria dado quando o cadastro falha por rede
+
+    network unavailable
+
+      53 |
+      54 | const rejeicaoDeRede = () => {
+    > 55 |   const erro = Object.assign(new Error('network unavailable'), {
+         |                              ^
+      56 |     code: 'unavailable',
+      57 |   });
+      58 |   const promessa = Promise.reject(erro);
+
+      at rejeicaoDeRede (tests/p3-status-alertas-sincronizacao/sync-falhas/CT-058-falha-conexao-cadastro.test.tsx:55:30)
+      at Object.rejeicaoDeRede (tests/p3-status-alertas-sincronizacao/sync-falhas/CT-058-falha-conexao-cadastro.test.tsx:68:41)
+      at create (/home/johnny/Estudos/faculdade/ecomida-app/app/(tabs)../../../../../home.tsx:45:27)
+      at asyncGeneratorStep (node_modules/@babel/runtime/helpers/asyncToGenerator.js:3:17)
+      at _next (node_modules/@babel/runtime/helpers/asyncToGenerator.js:17:9)
+      at node_modules/@babel/runtime/helpers/asyncToGenerator.js:22:7
+      at node_modules/@babel/runtime/helpers/asyncToGenerator.js:14:12
+      at apply (/home/johnny/Estudos/faculdade/ecomida-app/app/(tabs)../../../../../home.tsx:44:25)
+      at onSave (src/components/home/AddProductModal.tsx:101:5)
+      at handler (node_modules/@testing-library/react-native/src/events/fire-event.ts:74:19)
+      at callback (node_modules/@testing-library/react-native/src/act.ts:72:33)
+      at callback (node_modules/@testing-library/react-native/src/act.ts:30:24)
+      at process.env.NODE_ENV.exports.act (node_modules/react/cjs/react.development.js:890:22)
+      at actImplementation (node_modules/@testing-library/react-native/src/act.ts:29:25)
+      at _act (node_modules/@testing-library/react-native/src/act.ts:72:10)
+      at fireEventInternal (node_modules/@testing-library/react-native/src/events/fire-event.ts:73:12)
+      at fireEventInternal (node_modules/@testing-library/react-native/src/events/fire-event.ts:17:16)
+      at fireEvent [as press] (node_modules/@testing-library/react-native/src/events/fire-event.ts:24:9)
+      at Object.press (tests/p3-status-alertas-sincronizacao/sync-falhas/CT-058-falha-conexao-cadastro.test.tsx:90:21)
+      at asyncGeneratorStep (node_modules/@babel/runtime/helpers/asyncToGenerator.js:3:17)
+      at _next (node_modules/@babel/runtime/helpers/asyncToGenerator.js:17:9)
+
+ FAIL  tests/p3-status-alertas-sincronizacao/sync-falhas/CT-059-falha-conexao-edicao.test.tsx
+  ● CT-059 – Perder conexão durante edição › informa o usuário e preserva os valores anteriores quando a edição falha
+
+    Unable to find an element with text: /sem conex[ãa]o|sem internet|indispon[íi]vel|n[ãa]o foi poss[íi]vel|falha (de )?conex[ãa]o|erro de conex[ãa]o
+/i
+
+    <View>
+      <View>
+        <Image />
+        <View>
+          <View
+            accessible={true}
+          >
+            <Text>
+              bell-outline
+            </Text>
+            <View>
+              <Text>
+                1
+              </Text>
+            </View>
+          </View>
+          <View
+            accessible={true}
+          >
+            <View>
+              <Text>
+                account
+              </Text>
+            </View>
+          </View>
+        </View>
+      </View>
+      <Text>
+        Meus Produtos
+      </Text>
+      <View>
+        <Text>
+          search
+        </Text>
+        <TextInput
+          placeholder="Buscar alimento..."
+          value=""
+        />
+      </View>
+      <View>
+        <View
+          accessible={true}
+        >
+          <Text>
+            Ativos (
+            1
+            )
+          </Text>
+        </View>
+        <View
+          accessible={true}
+        >
+          <Text>
+            Consumidos (
+            0
+            )
+          </Text>
+        </View>
+        <View
+          accessible={true}
+        >
+          <Text>
+            Descartados (
+            0
+            )
+          </Text>
+        </View>
+      </View>
+      <RCTScrollView>
+        <View>
+          <View
+            accessible={true}
+          >
+            <View>
+              <View>
+                <Text>
+                  package-variant
+                </Text>
+              </View>
+              <View>
+                <Text>
+                  Arroz CT059
+                </Text>
+                <View>
+                  <Text>
+                    Outros
+                  </Text>
+                </View>
+              </View>
+            </View>
+            <View>
+              <View>
+                <Text>
+                  package-variant-closed
+                </Text>
+                <Text>
+                  1
+                   unidade(s)
+                </Text>
+              </View>
+              <View>
+                <Text>
+                  calendar-outline
+                </Text>
+                <Text>
+                  10/12/2026
+                </Text>
+              </View>
+              <View>
+                <Text>
+                  clock-alert-outline
+                </Text>
+                <Text>
+                  Vence em breve
+                </Text>
+              </View>
+            </View>
+            <View>
+              <View
+                accessible={true}
+              >
+                <Text>
+                  Consumir
+                </Text>
+              </View>
+              <View
+                accessible={true}
+              >
+                <Text>
+                  Descartar
+                </Text>
+              </View>
+            </View>
+          </View>
+        </View>
+      </RCTScrollView>
+      <View
+        accessible={true}
+      >
+        <Text>
+          plus
+        </Text>
+      </View>
+      <Modal>
+        <View>
+          <View>
+            <Text>
+              Editar Produto
+            </Text>
+            <Text>
+              Atualize as informações
+            </Text>
+            <RCTScrollView>
+              <View>
+                <View>
+                  <Text>
+                    Nome do Alimento
+                  </Text>
+                  <View>
+                    <TextInput
+                      placeholder="Nome"
+                      value="Arroz Alterado CT059"
+                    />
+                  </View>
+                  <Text>
+                    Categoria
+                  </Text>
+                  <View
+                    accessible={true}
+                  >
+                    <Text>
+                      Outros
+                    </Text>
+                    <Text>
+                      chevron-down
+                    </Text>
+                  </View>
+                  <Text>
+                    Data de Validade
+                  </Text>
+                  <View
+                    accessible={true}
+                  >
+                    <Text>
+                      10/12/2026
+                    </Text>
+                  </View>
+                  <Text>
+                    Quantidade
+                  </Text>
+                  <View>
+                    <TextInput
+                      placeholder="Quantidade"
+                      value="1"
+                    />
+                  </View>
+                  <Text>
+                    Unidade de Medida
+                  </Text>
+                  <View
+                    accessible={true}
+                  >
+                    <Text>
+                      Unidade
+                    </Text>
+                    <Text>
+                      chevron-down
+                    </Text>
+                  </View>
+                </View>
+              </View>
+            </RCTScrollView>
+            <View>
+              <View
+                accessible={true}
+              >
+                <Text>
+                  Excluir Produto
+                </Text>
+              </View>
+              <View
+                accessible={true}
+              >
+                <Text>
+                  Salvar Alterações
+                </Text>
+              </View>
+            </View>
+          </View>
+        </View>
+      </Modal>
+    </View>
+
+      85 |
+      86 |     expect(
+    > 87 |       await tela.findByText(
+         |                  ^
+      88 |         /sem conex[ãa]o|sem internet|indispon[íi]vel|n[ãa]o foi poss[íi]vel|falha (de )?conex[ãa]o|erro de conex[ãa]o/i,
+      89 |       ),
+      90 |     ).toBeTruthy();
+
+      at Object.findByText (tests/p3-status-alertas-sincronizacao/sync-falhas/CT-059-falha-conexao-edicao.test.tsx:87:18)
+      at asyncGeneratorStep (node_modules/@babel/runtime/helpers/asyncToGenerator.js:3:17)
+      at _next (node_modules/@babel/runtime/helpers/asyncToGenerator.js:17:9)
+
+  ● CT-059 – Perder conexão durante edição › informa o usuário e preserva os valores anteriores quando a edição falha
+
+    network unavailable
+
+      38 |
+      39 | const rejeicaoDeRede = () => {
+    > 40 |   const erro = Object.assign(new Error('network unavailable'), {
+         |                              ^
+      41 |     code: 'unavailable',
+      42 |   });
+      43 |   const promessa = Promise.reject(erro);
+
+      at rejeicaoDeRede (tests/p3-status-alertas-sincronizacao/sync-falhas/CT-059-falha-conexao-edicao.test.tsx:40:30)
+      at Object.rejeicaoDeRede (tests/p3-status-alertas-sincronizacao/sync-falhas/CT-059-falha-conexao-edicao.test.tsx:60:41)
+      at update (/home/johnny/Estudos/faculdade/ecomida-app/app/(tabs)../../../../../home.tsx:71:27)
+      at asyncGeneratorStep (node_modules/@babel/runtime/helpers/asyncToGenerator.js:3:17)
+      at _next (node_modules/@babel/runtime/helpers/asyncToGenerator.js:17:9)
+      at node_modules/@babel/runtime/helpers/asyncToGenerator.js:22:7
+      at node_modules/@babel/runtime/helpers/asyncToGenerator.js:14:12
+      at apply (/home/johnny/Estudos/faculdade/ecomida-app/app/(tabs)../../../../../home.tsx:70:28)
+      at onSave (src/components/home/EditProductModal.tsx:95:5)
+      at handler (node_modules/@testing-library/react-native/src/events/fire-event.ts:74:19)
+      at callback (node_modules/@testing-library/react-native/src/act.ts:72:33)
+      at callback (node_modules/@testing-library/react-native/src/act.ts:30:24)
+      at process.env.NODE_ENV.exports.act (node_modules/react/cjs/react.development.js:890:22)
+      at actImplementation (node_modules/@testing-library/react-native/src/act.ts:29:25)
+      at _act (node_modules/@testing-library/react-native/src/act.ts:72:10)
+      at fireEventInternal (node_modules/@testing-library/react-native/src/events/fire-event.ts:73:12)
+      at fireEventInternal (node_modules/@testing-library/react-native/src/events/fire-event.ts:17:16)
+      at fireEvent [as press] (node_modules/@testing-library/react-native/src/events/fire-event.ts:24:9)
+      at Object.press (tests/p3-status-alertas-sincronizacao/sync-falhas/CT-059-falha-conexao-edicao.test.tsx:74:21)
+      at asyncGeneratorStep (node_modules/@babel/runtime/helpers/asyncToGenerator.js:3:17)
+      at _next (node_modules/@babel/runtime/helpers/asyncToGenerator.js:17:9)
+
+ FAIL  tests/p3-status-alertas-sincronizacao/sync-falhas/CT-060-carregar-sem-internet.test.tsx
+  ● CT-060 – Carregar dados sem internet › mostra uma mensagem de indisponibilidade quando a listagem falha
+
+    Unable to find an element with text: /sem conex[ãa]o|sem internet|indispon[íi]vel|n[ãa]o foi poss[íi]vel carregar|falha (de )?conex[ãa]o|erro de c
+onex[ãa]o|erro ao carregar/i
+
+    <View>
+      <View>
+        <Image />
+        <View>
+          <View
+            accessible={true}
+          >
+            <Text>
+              bell-outline
+            </Text>
+          </View>
+          <View
+            accessible={true}
+          >
+            <View>
+              <Text>
+                account
+              </Text>
+            </View>
+          </View>
+        </View>
+      </View>
+      <Text>
+        Meus Produtos
+      </Text>
+      <View>
+        <Text>
+          search
+        </Text>
+        <TextInput
+          placeholder="Buscar alimento..."
+          value=""
+        />
+      </View>
+      <View>
+        <View
+          accessible={true}
+        >
+          <Text>
+            Ativos (
+            0
+            )
+          </Text>
+        </View>
+        <View
+          accessible={true}
+        >
+          <Text>
+            Consumidos (
+            0
+            )
+          </Text>
+        </View>
+        <View
+          accessible={true}
+        >
+          <Text>
+            Descartados (
+            0
+            )
+          </Text>
+        </View>
+      </View>
+      <RCTScrollView>
+        <View>
+          <View>
+            <View>
+              <Text>
+                fridge-outline
+              </Text>
+            </View>
+            <Text>
+              Nenhum produto ativo
+            </Text>
+            <Text>
+              Clique em + para adicionar seu primeiro alimento.
+            </Text>
+          </View>
+        </View>
+      </RCTScrollView>
+      <View
+        accessible={true}
+      >
+        <Text>
+          plus
+        </Text>
+      </View>
+    </View>
+
+      58 |     // O esperado do caso é avisar que os dados não puderam ser carregados.
+      59 |     expect(
+    > 60 |       await tela.findByText(
+         |                  ^
+      61 |         /sem conex[ãa]o|sem internet|indispon[íi]vel|n[ãa]o foi poss[íi]vel carregar|falha (de )?conex[ãa]o|erro de conex[ãa]o|erro ao carr
+egar/i,
+      62 |       ),
+      63 |     ).toBeTruthy();
+
+      at Object.findByText (tests/p3-status-alertas-sincronizacao/sync-falhas/CT-060-carregar-sem-internet.test.tsx:60:18)
+      at asyncGeneratorStep (node_modules/@babel/runtime/helpers/asyncToGenerator.js:3:17)
+      at _next (node_modules/@babel/runtime/helpers/asyncToGenerator.js:17:9)
+
+  ● CT-060 – Carregar dados sem internet › mostra uma mensagem de indisponibilidade quando a listagem falha
+
+    network unavailable
+
+      36 |
+      37 | const rejeicaoDeRede = () => {
+    > 38 |   const erro = Object.assign(new Error('network unavailable'), {
+         |                              ^
+      39 |     code: 'unavailable',
+      40 |   });
+      41 |   const promessa = Promise.reject(erro);
+
+      at rejeicaoDeRede (tests/p3-status-alertas-sincronizacao/sync-falhas/CT-060-carregar-sem-internet.test.tsx:38:30)
+      at Object.rejeicaoDeRede (tests/p3-status-alertas-sincronizacao/sync-falhas/CT-060-carregar-sem-internet.test.tsx:48:41)
+      at getAll (/home/johnny/Estudos/faculdade/ecomida-app/app/(tabs)../../../../../home.tsx:34:40)
+      at asyncGeneratorStep (node_modules/@babel/runtime/helpers/asyncToGenerator.js:3:17)
+      at _next (node_modules/@babel/runtime/helpers/asyncToGenerator.js:17:9)
+      at node_modules/@babel/runtime/helpers/asyncToGenerator.js:22:7
+      at node_modules/@babel/runtime/helpers/asyncToGenerator.js:14:12
+      at loadProducts (/home/johnny/Estudos/faculdade/ecomida-app/app/(tabs)../../../../../home.tsx:41:5)
+      at Object.react_stack_bottom_frame (node_modules/react-reconciler/cjs/react-reconciler.development.js:19289:20)
+      at runWithFiberInDEV (node_modules/react-reconciler/cjs/react-reconciler.development.js:2663:13)
+      at commitHookEffectListMount (node_modules/react-reconciler/cjs/react-reconciler.development.js:11240:29)
+      at commitHookPassiveMountEffects (node_modules/react-reconciler/cjs/react-reconciler.development.js:11327:11)
+      at commitPassiveMountOnFiber (node_modules/react-reconciler/cjs/react-reconciler.development.js:14285:13)
+      at recursivelyTraversePassiveMountEffects (node_modules/react-reconciler/cjs/react-reconciler.development.js:14230:13)
+      at commitPassiveMountOnFiber (node_modules/react-reconciler/cjs/react-reconciler.development.js:14320:11)
+      at flushPassiveEffects (node_modules/react-reconciler/cjs/react-reconciler.development.js:17533:9)
+      at node_modules/react-reconciler/cjs/react-reconciler.development.js:17057:13
+      at flushActQueue (node_modules/react/cjs/react.development.js:664:34)
+      at node_modules/react/cjs/react.development.js:923:21
+
+ FAIL  tests/p3-status-alertas-sincronizacao/alertas/CT-039-desativar-notificacoes.test.tsx
+  ● CT-039 – Desativar notificações (RF13/RN09) › não gera alerta depois de desativar as notificações
+
+    expect(received).toHaveLength(expected)
+
+    Expected length: 0
+    Received length: 1
+    Received array:  [{"id": "ct039", "message": "Vence em 2 dia(s)", "productName": "Iogurte QA P3", "type": "warning"}]
+
+      85 |
+      86 |     // O esperado do caso é que o processamento respeite a desativação.
+    > 87 |     expect(notificationsService.generate([alimento])).toHaveLength(0);
+         |                                                       ^
+      88 |   });
+      89 | });
+      90 |
+
+      at Object.toHaveLength (tests/p3-status-alertas-sincronizacao/alertas/CT-039-desativar-notificacoes.test.tsx:87:55)
+      at asyncGeneratorStep (node_modules/@babel/runtime/helpers/asyncToGenerator.js:3:17)
+      at _next (node_modules/@babel/runtime/helpers/asyncToGenerator.js:17:9)
+
+ FAIL  tests/p3-status-alertas-sincronizacao/alertas/CT-040-respeitar-antecedencia.test.ts
+  ● CT-040 – Respeito à antecedência configurada (RN09) › validade em 5 dia(s) gera alerta = false (antecedência configurada: 3 dias)
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: false
+    Received: true
+
+      43 |       const gerouAlerta = alertas.length > 0;
+      44 |
+    > 45 |       expect(gerouAlerta).toBe(esperado);
+         |                           ^
+      46 |       if (esperado) {
+      47 |         expect(dias).toBeLessThanOrEqual(ANTECEDENCIA_CONFIGURADA);
+      48 |       }
+
+      at toBe (tests/p3-status-alertas-sincronizacao/alertas/CT-040-respeitar-antecedencia.test.ts:45:27)
+
+  ● CT-040 – Respeito à antecedência configurada (RN09) › validade em 4 dia(s) gera alerta = false (antecedência configurada: 3 dias)
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: false
+    Received: true
+
+      43 |       const gerouAlerta = alertas.length > 0;
+      44 |
+    > 45 |       expect(gerouAlerta).toBe(esperado);
+         |                           ^
+      46 |       if (esperado) {
+      47 |         expect(dias).toBeLessThanOrEqual(ANTECEDENCIA_CONFIGURADA);
+      48 |       }
+
+      at toBe (tests/p3-status-alertas-sincronizacao/alertas/CT-040-respeitar-antecedencia.test.ts:45:27)
+
+Test Suites: 7 failed, 11 passed, 18 total
+Tests:       8 failed, 20 passed, 28 total
+Snapshots:   0 total
+Time:        10.434 s, estimated 11 s
+Ran all test suites matching tests/p3-status-alertas-sincronizacao.
+johnny@aspire5:~/Estudos/faculdade/ecomida-app <test/p3-status-alertas-sync*>
+>

@@ -1,0 +1,38 @@
+      43 |       const gerouAlerta = alertas.length > 0;
+      44 |
+    > 45 |       expect(gerouAlerta).toBe(esperado);
+         |                           ^
+      46 |       if (esperado) {
+      47 |         expect(dias).toBeLessThanOrEqual(ANTECEDENCIA_CONFIGURADA);
+      48 |       }
+
+      at toBe (tests/p3-status-alertas-sincronizacao/alertas/CT-040-respeitar-antecedencia.test.ts:45:27)
+
+  ● CT-040 – Respeito à antecedência configurada (RN09) › validade em 4 dia(s) gera alerta = false (antecedência configurada: 3 dias)
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: false
+    Received: true
+
+      43 |       const gerouAlerta = alertas.length > 0;
+      44 |
+    > 45 |       expect(gerouAlerta).toBe(esperado);
+         |                           ^
+      46 |       if (esperado) {
+      47 |         expect(dias).toBeLessThanOrEqual(ANTECEDENCIA_CONFIGURADA);
+      48 |       }
+
+      at toBe (tests/p3-status-alertas-sincronizacao/alertas/CT-040-respeitar-antecedencia.test.ts:45:27)
+
+
+Test Suites: 7 failed, 11 passed, 18 total
+Tests:       8 failed, 20 passed, 28 total
+Snapshots:   0 total
+Time:        10.38 s, estimated 12 s
+Ran all test suites matching tests/p3-status-alertas-sincronizacao.
+johnny@aspire5:~/Estudos/faculdade/ecomida-app <test/p3-status-alertas-sync*>
+> echo "=== COMANDO EXECUTADO: npx jest tests/p3-status-alertas-sincronizacao --runInBand ==="
+=== COMANDO EXECUTADO: npx jest tests/p3-status-alertas-sincronizacao --runInBand ===
+johnny@aspire5:~/Estudos/faculdade/ecomida-app <test/p3-status-alertas-sync*>
+>

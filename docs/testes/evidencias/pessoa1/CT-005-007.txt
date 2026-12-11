@@ -1,0 +1,19 @@
+﻿node.exe : PASS tests/p1-autenticacao-dicas-seguranca/autenticacao/CT-005-007-login.component.test.tsx
+No linha:1 caractere:1
++ & "C:\Program Files\nodejs/node.exe" "C:\Program Files\nodejs/node_mo ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (PASS tests/p1-a...ponent.test.tsx:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  CT-005 - Login com credenciais v├ílidas
+    ÔêÜ autentica e abre a tela principal (942 ms)
+  CT-006 - Senha incorreta
+    ÔêÜ nega o acesso e informa a falha (24 ms)
+  CT-007 - Usu├írio n├úo cadastrado
+    ÔêÜ nega o acesso e informa a falha (24 ms)
+
+Test Suites: 1 passed, 1 total
+Tests:       3 passed, 3 total
+Snapshots:   0 total
+Time:        5.505 s, estimated 7 s
+Ran all test suites matching CT-005-007.
