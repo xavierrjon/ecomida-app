@@ -16,6 +16,8 @@ import { productsService } from "@/services/productsService";
 
 import { notificationsService } from "@/services/notificationsService";
 
+import { notificationSettingsService } from "@/services/notificationSettingsService";
+
 import { Notification } from "@/types/notification";
 
 import { router } from "expo-router";
@@ -25,8 +27,9 @@ export default function NotificationsScreen() {
 
   const loadNotifications = useCallback(async () => {
     const products = await productsService.getAll();
+    const settings = await notificationSettingsService.getSettingsOrDefault();
 
-    const generated = notificationsService.generate(products);
+    const generated = notificationsService.generate(products, settings);
 
     setNotifications(generated);
   }, []);
