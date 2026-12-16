@@ -5,6 +5,7 @@ import {
   TouchableOpacity,
   FlatList,
 } from "react-native";
+import { ALERT_DAYS_BEFORE_OPTIONS } from "@/types/notification";
 
 interface DaysBeforeModalProps {
   visible: boolean;
@@ -13,7 +14,7 @@ interface DaysBeforeModalProps {
   currentValue?: number;
 }
 
-const options = [1, 3, 5, 7, 10, 15];
+const options = ALERT_DAYS_BEFORE_OPTIONS;
 
 export default function DaysBeforeModal({
   visible,

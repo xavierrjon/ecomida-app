@@ -1,9 +1,37 @@
-import { Notification } from "@/types/notification";
+import {
+  DEFAULT_NOTIFICATION_SETTINGS,
+  Notification,
+  NotificationSettings,
+} from "@/types/notification";
 import { Product } from "@/types/product";
 
+const DAY_IN_MILLISECONDS = 1000 * 60 * 60 * 24;
+
+const resolveDaysBefore = (daysBefore?: number): number => {
+  if (
+    typeof daysBefore === "number" &&
+    Number.isFinite(daysBefore) &&
+    daysBefore > 0
+  ) {
+    return daysBefore;
+  }
+  return DEFAULT_NOTIFICATION_SETTINGS.daysBefore;
+};
+
 export const notificationsService = {
-  generate(products: Product[]): Notification[] {
+  generate(
+    products: Product[],
+    settings: Partial<NotificationSettings> = {},
+  ): Notification[] {
     const notifications: Notification[] = [];
+
+    const alertsEnabled =
+      settings.alertsEnabled ?? DEFAULT_NOTIFICATION_SETTINGS.alertsEnabled;
+    if (!alertsEnabled) {
+      return notifications;
+    }
+
+    const daysBefore = resolveDaysBefore(settings.daysBefore);
 
     const today = new Date();
 
@@ -22,7 +50,7 @@ export const notificationsService = {
 
       const diffTime = expirationDate.getTime() - today.getTime();
 
-      const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+      const diffDays = Math.ceil(diffTime / DAY_IN_MILLISECONDS);
 
       if (diffDays < 0) {
         notifications.push({
@@ -38,7 +66,7 @@ export const notificationsService = {
           message: "Vence hoje",
           type: "today",
         });
-      } else if (diffDays <= 7) {
+      } else if (diffDays <= daysBefore) {
         notifications.push({
           id: product.id,
           productName: product.name,

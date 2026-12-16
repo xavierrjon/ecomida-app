@@ -1,6 +1,6 @@
 import { Feather, MaterialCommunityIcons } from "@expo/vector-icons";
 import { router } from "expo-router";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useState } from "react";
 import {
   Image,
   ScrollView,
@@ -16,7 +16,9 @@ import AddProductModal from "@/components/home/AddProductModal";
 import EditProductModal from "@/components/home/EditProductModal";
 import ProductCard from "@/components/home/ProductCard";
 import { useAuth } from "@/contexts/AuthContext";
+import { useScreenFocusEffect } from "@/hooks/use-screen-focus";
 import { notificationsService } from "@/services/notificationsService";
+import { notificationSettingsService } from "@/services/notificationSettingsService";
 import { productsService } from "@/services/productsService";
 import { CreateProductDTO, Product } from "@/types/product";
 
@@ -31,15 +33,20 @@ export default function HomeScreen() {
   const [notificationCount, setNotificationCount] = useState(0);
 
   const loadProducts = useCallback(async () => {
-    const data = await productsService.getAll();
+    const [data, settings] = await Promise.all([
+      productsService.getAll(),
+      notificationSettingsService.getSettingsOrDefault(),
+    ]);
     setProducts(data);
-    const notifications = notificationsService.generate(data);
+    const notifications = notificationsService.generate(data, settings);
     setNotificationCount(notifications.length);
   }, []);
 
-  useEffect(() => {
-    loadProducts();
+  const reloadOnFocus = useCallback(() => {
+    void loadProducts();
   }, [loadProducts]);
+
+  useScreenFocusEffect(reloadOnFocus);
 
   const handleAddProduct = async (product: CreateProductDTO) => {
     await productsService.create(product);

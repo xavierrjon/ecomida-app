@@ -16,6 +16,7 @@ import TipCard from "@/components/tips/TipCard";
 import { useAuth } from "@/contexts/AuthContext"; // 👈 importa o contexto
 import { favoritesService } from "@/services/favoritesService";
 import { notificationsService } from "@/services/notificationsService";
+import { notificationSettingsService } from "@/services/notificationSettingsService";
 import { productsService } from "@/services/productsService";
 import { tipsService } from "@/services/tipsService";
 import { Tip } from "@/types/tips";
@@ -41,7 +42,8 @@ export default function TipsScreen() {
 
   const loadNotifications = useCallback(async () => {
     const products = await productsService.getAll();
-    const notifications = notificationsService.generate(products);
+    const settings = await notificationSettingsService.getSettingsOrDefault();
+    const notifications = notificationsService.generate(products, settings);
     setNotificationCount(notifications.length);
   }, []);
 

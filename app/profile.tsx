@@ -2,10 +2,15 @@ import ChangePasswordModal from "@/components/profile/ChangePasswordModal";
 import EditProfileModal from "@/components/profile/EditProfileModal";
 import NotificationSettingsModal from "@/components/profile/NotificationSettingsModal";
 import { useAuth } from "@/contexts/AuthContext";
+import { notificationSettingsService } from "@/services/notificationSettingsService";
+import {
+  DEFAULT_NOTIFICATION_SETTINGS,
+  NotificationSettings,
+} from "@/types/notification";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
 import * as ImagePicker from "expo-image-picker";
 import { router } from "expo-router";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   Alert,
   Image,
@@ -17,6 +22,14 @@ import {
   View,
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
+
+const areNotificationSettingsEqual = (
+  first: NotificationSettings,
+  second: NotificationSettings,
+): boolean =>
+  first.alertsEnabled === second.alertsEnabled &&
+  first.daysBefore === second.daysBefore &&
+  first.silentMode === second.silentMode;
 
 export default function ProfileScreen() {
   const {
@@ -37,17 +50,72 @@ export default function ProfileScreen() {
     setIsNotificationSettingsModalVisible,
   ] = useState(false);
 
-  const [notificationSettings, setNotificationSettings] = useState({
-    alertsEnabled: true,
-    daysBefore: 3,
-    silentMode: false,
-  });
+  const [notificationSettings, setNotificationSettings] =
+    useState<NotificationSettings>({
+      ...DEFAULT_NOTIFICATION_SETTINGS,
+    });
+  const [isLoadingNotificationSettings, setIsLoadingNotificationSettings] =
+    useState(false);
+  const [notificationSettingsLoadError, setNotificationSettingsLoadError] =
+    useState<string | null>(null);
+  const settingsRevisionRef = useRef(0);
 
-  const handleSaveNotificationSettings = (
-    data: typeof notificationSettings,
-  ) => {
-    setNotificationSettings(data);
-    Alert.alert("Sucesso", "Preferências de alertas atualizadas!");
+  useEffect(() => {
+    if (!user?.uid) return;
+
+    let isActive = true;
+    const revision = settingsRevisionRef.current;
+
+    setIsLoadingNotificationSettings(true);
+    setNotificationSettingsLoadError(null);
+
+    notificationSettingsService
+      .getSettings()
+      .then((loadedSettings) => {
+        if (!isActive || revision !== settingsRevisionRef.current) return;
+        setNotificationSettings((previous) =>
+          areNotificationSettingsEqual(previous, loadedSettings)
+            ? previous
+            : loadedSettings,
+        );
+      })
+      .catch(() => {
+        if (!isActive || revision !== settingsRevisionRef.current) return;
+        setNotificationSettingsLoadError(
+          "Não foi possível carregar as preferências de alertas.",
+        );
+      })
+      .finally(() => {
+        if (isActive) {
+          setIsLoadingNotificationSettings(false);
+        }
+      });
+
+    return () => {
+      isActive = false;
+    };
+  }, [user?.uid]);
+
+  const handleSaveNotificationSettings = async (
+    data: NotificationSettings,
+  ): Promise<boolean> => {
+    try {
+      const savedSettings =
+        await notificationSettingsService.saveSettings(data);
+      settingsRevisionRef.current += 1;
+      setNotificationSettings(savedSettings);
+      setNotificationSettingsLoadError(null);
+      Alert.alert("Sucesso", "Preferências de alertas atualizadas!");
+      return true;
+    } catch (error: unknown) {
+      Alert.alert(
+        "Erro",
+        error instanceof Error
+          ? error.message
+          : "Não foi possível salvar as preferências de alertas.",
+      );
+      return false;
+    }
   };
 
   const handleUpdateProfile = async (data: { name: string; email: string }) => {
@@ -275,6 +343,8 @@ export default function ProfileScreen() {
         onClose={() => setIsNotificationSettingsModalVisible(false)}
         settings={notificationSettings}
         onSave={handleSaveNotificationSettings}
+        isLoading={isLoadingNotificationSettings}
+        loadError={notificationSettingsLoadError}
       />
     </SafeAreaView>
   );
