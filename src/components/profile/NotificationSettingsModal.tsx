@@ -9,21 +9,19 @@ import {
 } from "react-native";
 import { useEffect, useState } from "react";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
+import {
+  DEFAULT_NOTIFICATION_SETTINGS,
+  NotificationSettings,
+} from "@/types/notification";
 import DaysBeforeModal from "./DaysBeforeModal";
 
 interface NotificationSettingsModalProps {
   visible: boolean;
   onClose: () => void;
-  settings: {
-    alertsEnabled: boolean;
-    daysBefore: number;
-    silentMode: boolean;
-  };
-  onSave: (data: {
-    alertsEnabled: boolean;
-    daysBefore: number;
-    silentMode: boolean;
-  }) => void;
+  settings: NotificationSettings;
+  onSave: (data: NotificationSettings) => Promise<boolean>;
+  isLoading?: boolean;
+  loadError?: string | null;
 }
 
 export default function NotificationSettingsModal({
@@ -31,25 +29,60 @@ export default function NotificationSettingsModal({
   onClose,
   settings,
   onSave,
+  isLoading = false,
+  loadError = null,
 }: NotificationSettingsModalProps) {
-  const [alertsEnabled, setAlertsEnabled] = useState(true);
-  const [daysBefore, setDaysBefore] = useState(3);
-  const [silentMode, setSilentMode] = useState(false);
+  const [alertsEnabled, setAlertsEnabled] = useState(
+    DEFAULT_NOTIFICATION_SETTINGS.alertsEnabled,
+  );
+  const [daysBefore, setDaysBefore] = useState(
+    DEFAULT_NOTIFICATION_SETTINGS.daysBefore,
+  );
+  const [silentMode, setSilentMode] = useState(
+    DEFAULT_NOTIFICATION_SETTINGS.silentMode,
+  );
   const [showDaysModal, setShowDaysModal] = useState(false);
+  const [isSaving, setIsSaving] = useState(false);
+  const [hasUserEdited, setHasUserEdited] = useState(false);
 
   useEffect(() => {
-    setAlertsEnabled(settings?.alertsEnabled ?? true);
-    setDaysBefore(settings?.daysBefore ?? 3);
-    setSilentMode(settings?.silentMode ?? false);
-  }, [settings]);
+    if (!visible) {
+      setHasUserEdited(false);
+    }
+  }, [visible]);
 
-  const handleSave = () => {
-    onSave({
-      alertsEnabled,
-      daysBefore,
-      silentMode,
-    });
-    onClose();
+  useEffect(() => {
+    if (!visible || !hasUserEdited) {
+      setAlertsEnabled(
+        settings?.alertsEnabled ??
+          DEFAULT_NOTIFICATION_SETTINGS.alertsEnabled,
+      );
+      setDaysBefore(
+        settings?.daysBefore ?? DEFAULT_NOTIFICATION_SETTINGS.daysBefore,
+      );
+      setSilentMode(
+        settings?.silentMode ?? DEFAULT_NOTIFICATION_SETTINGS.silentMode,
+      );
+    }
+  }, [settings, visible, hasUserEdited]);
+
+  const handleSave = async () => {
+    if (isSaving) return;
+
+    setIsSaving(true);
+    try {
+      const saved = await onSave({
+        alertsEnabled,
+        daysBefore,
+        silentMode,
+      });
+      if (saved) {
+        setHasUserEdited(false);
+        onClose();
+      }
+    } finally {
+      setIsSaving(false);
+    }
   };
 
   return (
@@ -64,6 +97,12 @@ export default function NotificationSettingsModal({
           <Text style={styles.subtitle}>
             Personalize suas preferências de notificação
           </Text>
+
+          {isLoading && (
+            <Text style={styles.loadingText}>Carregando preferências...</Text>
+          )}
+
+          {loadError && <Text style={styles.errorText}>{loadError}</Text>}
 
           <ScrollView 
             style={styles.content}
@@ -83,7 +122,10 @@ export default function NotificationSettingsModal({
               </View>
               <Switch
                 value={alertsEnabled}
-                onValueChange={setAlertsEnabled}
+                onValueChange={(value) => {
+                  setHasUserEdited(true);
+                  setAlertsEnabled(value);
+                }}
                 trackColor={{
                   false: "#D1D5DB",
                   true: "#22C55E",
@@ -138,7 +180,10 @@ export default function NotificationSettingsModal({
               </View>
               <Switch
                 value={silentMode}
-                onValueChange={setSilentMode}
+                onValueChange={(value) => {
+                  setHasUserEdited(true);
+                  setSilentMode(value);
+                }}
                 trackColor={{
                   false: "#D1D5DB",
                   true: "#22C55E",
@@ -153,8 +198,17 @@ export default function NotificationSettingsModal({
               <Text style={styles.cancel}>Cancelar</Text>
             </TouchableOpacity>
 
-            <TouchableOpacity style={styles.saveButton} onPress={handleSave}>
-              <Text style={styles.saveText}>Salvar</Text>
+            <TouchableOpacity
+              style={[
+                styles.saveButton,
+                isSaving && styles.saveButtonDisabled,
+              ]}
+              onPress={handleSave}
+              disabled={isSaving}
+            >
+              <Text style={styles.saveText}>
+                {isSaving ? "Salvando..." : "Salvar"}
+              </Text>
             </TouchableOpacity>
           </View>
         
@@ -162,7 +216,10 @@ export default function NotificationSettingsModal({
             visible={showDaysModal}
             currentValue={daysBefore}
             onClose={() => setShowDaysModal(false)}
-            onSelect={(days) => setDaysBefore(days)}
+            onSelect={(days) => {
+              setHasUserEdited(true);
+              setDaysBefore(days);
+            }}
           />
         </View>
       </View>
@@ -192,6 +249,16 @@ const styles = StyleSheet.create({
     marginTop: 6,
     fontSize: 16,
     color: "#22C55E", 
+  },
+  loadingText: {
+    marginTop: 8,
+    fontSize: 14,
+    color: "#6B7280",
+  },
+  errorText: {
+    marginTop: 8,
+    fontSize: 14,
+    color: "#DC2626",
   },
   content: {
     flex: 1,
@@ -252,6 +319,9 @@ const styles = StyleSheet.create({
     paddingHorizontal: 28,
     paddingVertical: 12,
     borderRadius: 16, 
+  },
+  saveButtonDisabled: {
+    opacity: 0.6,
   },
   saveText: {
     color: "#FFFFFF",
