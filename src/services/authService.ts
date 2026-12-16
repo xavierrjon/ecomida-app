@@ -37,7 +37,7 @@ class AuthService {
 
       await updateProfile(firebaseUser, { displayName: name });
 
-      this.createUserDocumentsInBackground(firebaseUser.uid, name, email);
+      await this.createUserDocumentsInBackground(firebaseUser.uid, name, email);
 
       return {
         uid: firebaseUser.uid,
