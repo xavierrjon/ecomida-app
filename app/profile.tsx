@@ -69,27 +69,40 @@ export default function ProfileScreen() {
     setIsLoadingNotificationSettings(true);
     setNotificationSettingsLoadError(null);
 
-    notificationSettingsService
-      .getSettings()
-      .then((loadedSettings) => {
+    const loadSettings = async () => {
+      try {
+        const loadedSettings = await notificationSettingsService.getSettings(
+          user.uid,
+        );
         if (!isActive || revision !== settingsRevisionRef.current) return;
         setNotificationSettings((previous) =>
           areNotificationSettingsEqual(previous, loadedSettings)
             ? previous
             : loadedSettings,
         );
-      })
-      .catch(() => {
+      } catch {
         if (!isActive || revision !== settingsRevisionRef.current) return;
+        const cachedSettings = notificationSettingsService.getCachedSettings(
+          user.uid,
+        );
+        if (cachedSettings) {
+          setNotificationSettings((previous) =>
+            areNotificationSettingsEqual(previous, cachedSettings)
+              ? previous
+              : cachedSettings,
+          );
+        }
         setNotificationSettingsLoadError(
           "Não foi possível carregar as preferências de alertas.",
         );
-      })
-      .finally(() => {
+      } finally {
         if (isActive) {
           setIsLoadingNotificationSettings(false);
         }
-      });
+      }
+    };
+
+    void loadSettings();
 
     return () => {
       isActive = false;
@@ -100,8 +113,10 @@ export default function ProfileScreen() {
     data: NotificationSettings,
   ): Promise<boolean> => {
     try {
-      const savedSettings =
-        await notificationSettingsService.saveSettings(data);
+      const savedSettings = await notificationSettingsService.saveSettings(
+        data,
+        user?.uid,
+      );
       settingsRevisionRef.current += 1;
       setNotificationSettings(savedSettings);
       setNotificationSettingsLoadError(null);
