@@ -4,6 +4,7 @@ import {
   NotificationSettings,
 } from "@/types/notification";
 import { Product } from "@/types/product";
+import { notificationSettingsService } from "@/services/notificationSettingsService";
 
 const DAY_IN_MILLISECONDS = 1000 * 60 * 60 * 24;
 
@@ -21,17 +22,26 @@ const resolveDaysBefore = (daysBefore?: number): number => {
 export const notificationsService = {
   generate(
     products: Product[],
-    settings: Partial<NotificationSettings> = {},
+    settings?: Partial<NotificationSettings>,
   ): Notification[] {
     const notifications: Notification[] = [];
 
+    const cachedSettings =
+      typeof notificationSettingsService.getCachedSettings === "function"
+        ? notificationSettingsService.getCachedSettings()
+        : null;
+    const effectiveSettings = settings ?? cachedSettings ?? undefined;
+
     const alertsEnabled =
-      settings.alertsEnabled ?? DEFAULT_NOTIFICATION_SETTINGS.alertsEnabled;
+      effectiveSettings?.alertsEnabled ??
+      DEFAULT_NOTIFICATION_SETTINGS.alertsEnabled;
     if (!alertsEnabled) {
       return notifications;
     }
 
-    const daysBefore = resolveDaysBefore(settings.daysBefore);
+    const daysBefore = resolveDaysBefore(
+      effectiveSettings?.daysBefore ?? DEFAULT_NOTIFICATION_SETTINGS.daysBefore,
+    );
 
     const today = new Date();
 

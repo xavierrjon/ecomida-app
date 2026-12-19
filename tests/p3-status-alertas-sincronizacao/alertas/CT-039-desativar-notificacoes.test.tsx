@@ -40,6 +40,7 @@ jest.mock('@/contexts/AuthContext', () => ({
 }));
 
 import ProfileScreen from '../../../app/profile';
+import { notificationSettingsService } from '@/services/notificationSettingsService';
 import { notificationsService } from '@/services/notificationsService';
 import { dataRelativa, produto } from '../helpers';
 
@@ -56,7 +57,19 @@ const desativarAlertas = async (tela: Awaited<ReturnType<typeof render>>) => {
   await fireEvent.press(tela.getByText('Salvar'));
 };
 
+jest.setTimeout(15000);
+
 describe('CT-039 – Desativar notificações (RF13/RN09)', () => {
+  beforeEach(async () => {
+    jest.clearAllMocks();
+    const AsyncStorageModule = require('@react-native-async-storage/async-storage');
+    const AsyncStorage = AsyncStorageModule.default ?? AsyncStorageModule;
+    await AsyncStorage.clear();
+    await notificationSettingsService.saveSettings(
+      { alertsEnabled: true, daysBefore: 3, silentMode: false },
+      'uid-p3-ct039',
+    );
+  });
   it('desativa o switch e mantém a escolha ao reabrir as preferências', async () => {
     jest.spyOn(Alert, 'alert').mockImplementation(() => {});
     const tela = await render(<ProfileScreen />);

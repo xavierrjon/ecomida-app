@@ -170,6 +170,9 @@ describe('BUG-P3-01 – Persistência e recuperação das preferências de alert
 
   it('usa o padrão de 3 dias quando o usuário não possui configuração salva', async () => {
     await apagarConfiguracoes();
+    const AsyncStorageModule = require('@react-native-async-storage/async-storage');
+    const AsyncStorage = AsyncStorageModule.default ?? AsyncStorageModule;
+    await AsyncStorage.clear();
     const tela = await render(<ProfileScreen />);
 
     await abrirPreferencias(tela);
