@@ -1,10 +1,12 @@
+import { useAuth } from "@/contexts/AuthContext";
 import { favoritesService } from "@/services/favoritesService";
 import { tipsService } from "@/services/tipsService";
 import { Tip } from "@/types/tips";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
 import { router, useLocalSearchParams } from "expo-router";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import {
+  Alert,
   ScrollView,
   StyleSheet,
   Text,
@@ -13,31 +15,105 @@ import {
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
+interface FavoriteState {
+  scope: string | null;
+  isFavorite: boolean;
+}
+
 export default function TipDetailsScreen() {
   const { id } = useLocalSearchParams();
-  const [isFavorite, setIsFavorite] = useState(false);
+  const { user } = useAuth();
+  const userId = user?.uid ?? null;
+  const tipId = String(id);
+  const favoriteScope = userId ? `${userId}:${tipId}` : null;
+  const [favoriteState, setFavoriteState] = useState<FavoriteState>({
+    scope: null,
+    isFavorite: false,
+  });
+  const favoriteScopeRef = useRef<string | null>(null);
+  const favoriteRevisionRef = useRef(0);
+  const isFavorite =
+    favoriteState.scope === favoriteScope && favoriteState.isFavorite;
   const [tip, setTip] = useState<Tip | null>(null);
 
-  const loadFavorite = useCallback(async () => {
-    const favorite = await favoritesService.isFavorite(String(id));
-    setIsFavorite(favorite);
-  }, [id]);
-
   const loadTip = useCallback(async () => {
-    const data = await tipsService.getById(String(id));
+    const data = await tipsService.getById(tipId);
     if (data) {
       setTip(data);
     }
-  }, [id]);
+  }, [tipId]);
 
   useEffect(() => {
     loadTip();
-    loadFavorite();
-  }, [loadTip, loadFavorite]);
+  }, [loadTip]);
+
+  useEffect(() => {
+    favoriteScopeRef.current = favoriteScope;
+  }, [favoriteScope]);
+
+  useEffect(() => {
+    const revision = ++favoriteRevisionRef.current;
+    if (!userId || !favoriteScope) {
+      setFavoriteState({ scope: null, isFavorite: false });
+      return;
+    }
+
+    let isActive = true;
+    const currentScope = favoriteScope;
+
+    favoritesService
+      .isFavorite(tipId, userId)
+      .then((favorite) => {
+        if (
+          !isActive ||
+          revision !== favoriteRevisionRef.current ||
+          favoriteScopeRef.current !== currentScope
+        ) {
+          return;
+        }
+        setFavoriteState({ scope: currentScope, isFavorite: favorite });
+      })
+      .catch(() => {
+        if (
+          !isActive ||
+          revision !== favoriteRevisionRef.current ||
+          favoriteScopeRef.current !== currentScope
+        ) {
+          return;
+        }
+        setFavoriteState({ scope: currentScope, isFavorite: false });
+      });
+
+    return () => {
+      isActive = false;
+    };
+  }, [favoriteScope, tipId, userId]);
 
   const handleFavorite = async () => {
-    await favoritesService.toggleFavorite(String(id));
-    setIsFavorite((previous) => !previous);
+    if (!userId || !favoriteScope) return;
+
+    const currentScope = favoriteScope;
+    const revision = ++favoriteRevisionRef.current;
+    try {
+      const updated = await favoritesService.toggleFavorite(tipId, userId);
+      if (
+        revision !== favoriteRevisionRef.current ||
+        favoriteScopeRef.current !== currentScope
+      ) {
+        return;
+      }
+      setFavoriteState({
+        scope: currentScope,
+        isFavorite: updated.includes(tipId),
+      });
+    } catch (error) {
+      Alert.alert(
+        "Erro",
+        error instanceof Error
+          ? error.message
+          : "Não foi possível atualizar os favoritos.",
+      );
+    }
   };
 
   const getCategoryIcon = () => {

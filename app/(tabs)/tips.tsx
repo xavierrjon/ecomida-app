@@ -1,6 +1,6 @@
 import { Feather, MaterialCommunityIcons } from "@expo/vector-icons";
 import { router, useFocusEffect } from "expo-router";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import {
   Image,
   ScrollView,
@@ -22,13 +22,21 @@ import { tipsService } from "@/services/tipsService";
 import { Tip } from "@/types/tips";
 
 export default function TipsScreen() {
-  const { user } = useAuth(); // 👈 pega o usuário logado
+  const { user } = useAuth();
+  const userId = user?.uid ?? null;
 
   const [search, setSearch] = useState("");
   const [tips, setTips] = useState<Tip[]>([]);
-  const [favorites, setFavorites] = useState<string[]>([]);
+  const [favoritesState, setFavoritesState] = useState<{
+    userId: string | null;
+    ids: string[];
+  }>({ userId: null, ids: [] });
   const [showFavorites, setShowFavorites] = useState(false);
   const [notificationCount, setNotificationCount] = useState(0);
+  const favoritesRevisionRef = useRef(0);
+
+  const favorites =
+    favoritesState.userId === userId ? favoritesState.ids : [];
 
   const loadTips = useCallback(async () => {
     const data = await tipsService.getAll();
@@ -36,9 +44,21 @@ export default function TipsScreen() {
   }, []);
 
   const loadFavorites = useCallback(async () => {
-    const data = await favoritesService.getFavorites();
-    setFavorites(data);
-  }, []);
+    const revision = ++favoritesRevisionRef.current;
+    if (!userId) {
+      setFavoritesState({ userId: null, ids: [] });
+      return;
+    }
+
+    try {
+      const data = await favoritesService.getFavorites(userId);
+      if (revision !== favoritesRevisionRef.current) return;
+      setFavoritesState({ userId, ids: data });
+    } catch {
+      if (revision !== favoritesRevisionRef.current) return;
+      setFavoritesState({ userId, ids: [] });
+    }
+  }, [userId]);
 
   const loadNotifications = useCallback(async () => {
     const products = await productsService.getAll();
@@ -51,10 +71,19 @@ export default function TipsScreen() {
     loadTips();
   }, [loadTips]);
 
+  useEffect(() => {
+    favoritesRevisionRef.current += 1;
+    setFavoritesState({ userId, ids: [] });
+    setShowFavorites(false);
+  }, [userId]);
+
   useFocusEffect(
     useCallback(() => {
-      loadFavorites();
+      void loadFavorites();
       loadNotifications();
+      return () => {
+        favoritesRevisionRef.current += 1;
+      };
     }, [loadFavorites, loadNotifications]),
   );
 
@@ -130,6 +159,8 @@ export default function TipsScreen() {
         </View>
 
         <TouchableOpacity
+          accessibilityLabel="Filtrar favoritos"
+          accessibilityRole="button"
           style={[
             styles.favoriteButton,
             showFavorites && styles.favoriteButtonActive,
